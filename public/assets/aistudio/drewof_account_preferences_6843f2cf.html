@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drewof — Account & Preferences</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            warmWhite: '#FFFDF9',
+            cream: '#FFF8F0',
+            whiteChocolate: '#F4E8D8',
+            cocoa: '#8B6248',
+            darkCocoa: '#49372B',
+            mutedText: '#817468',
+            borderColor: '#E8DED3'
+          },
+          fontFamily: {
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          boxShadow: {
+            'liquid': '0 8px 30px -4px rgba(73, 55, 43, 0.08), 0 2px 4px -1px rgba(73, 55, 43, 0.04)',
+            'glass-button': '0 4px 14px rgba(139, 98, 72, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35)'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .glass-nav {
+      background: rgba(255, 253, 249, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid #E8DED3;
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #E8DED3; border-radius: 9999px; }
+  </style>
+</head>
+<body class="h-full bg-warmWhite text-darkCocoa font-sans antialiased overflow-hidden flex flex-col selection:bg-whiteChocolate selection:text-cocoa">
+
+  <!-- TOP HEADER -->
+  <header class="h-16 glass-nav px-6 flex items-center justify-between z-30 shrink-0">
+    <div class="flex items-center gap-6">
+      <a href="../home/HomeScreen.html" class="flex items-center gap-2.5 group">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-cocoa to-[#A37557] flex items-center justify-center text-white font-bold text-sm shadow-glass-button group-hover:scale-105 transition-transform">
+          D
+        </div>
+        <span class="font-bold text-base tracking-tight text-darkCocoa">Drewof</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 text-xs font-semibold text-mutedText">
+        <a href="../home/HomeScreen.html" class="px-3 py-1.5 rounded-lg hover:text-darkCocoa hover:bg-cream transition-colors">
+          Home
+        </a>
+        <a href="../projects/ProjectsScreen.html" class="px-3 py-1.5 rounded-lg hover:text-darkCocoa hover:bg-cream transition-colors">
+          Projects
+        </a>
+        <a href="../workspace-ide/CreationWorkspace.html" class="px-3 py-1.5 rounded-lg hover:text-darkCocoa hover:bg-cream transition-colors">
+          Creation Workspace
+        </a>
+        <a href="../business-tools/BusinessToolsSuite.html" class="px-3 py-1.5 rounded-lg hover:text-darkCocoa hover:bg-cream transition-colors">
+          Business Suite
+        </a>
+      </nav>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a href="../projects/ProjectsScreen.html" class="px-3 py-1.5 rounded-xl border border-borderColor bg-white hover:bg-cream text-xs font-semibold text-darkCocoa transition-colors">
+        Back to Projects
+      </a>
+      <div class="w-8 h-8 rounded-full border border-borderColor bg-cream flex items-center justify-center text-xs font-bold text-darkCocoa">
+        AK
+      </div>
+    </div>
+  </header>
+
+  <!-- ACCOUNT VIEW BODY -->
+  <main class="flex-1 overflow-y-auto p-6 lg:p-8 custom-scrollbar">
+    <div class="max-w-4xl mx-auto space-y-8">
+
+      <!-- PROFILE OVERVIEW CARD -->
+      <div class="bg-white rounded-3xl border border-borderColor p-6 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-cocoa to-darkCocoa text-white flex items-center justify-center text-xl font-bold shadow-md">
+            AK
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-xl font-bold text-darkCocoa">Arthur King</h1>
+              <span class="px-2 py-0.5 rounded-full bg-cream text-cocoa text-[11px] font-bold border border-borderColor">Pro Plan</span>
+            </div>
+            <p class="text-xs text-mutedText mt-0.5">arthur@drewof.dev • Joined October 2026</p>
+          </div>
+        </div>
+
+        <button onclick="alert('Demo: Avatar upload picker triggered.')" class="px-3.5 py-1.5 rounded-xl border border-borderColor bg-warmWhite hover:bg-cream text-xs font-semibold text-darkCocoa transition-colors">
+          Change Avatar
+        </button>
+      </div>
+
+      <!-- TABS SECTION -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- LEFT TAB SELECTOR -->
+        <div class="space-y-1">
+          <button onclick="switchAccountTab('profile', this)" class="acc-tab w-full text-left px-4 py-2.5 rounded-xl text-xs font-semibold bg-darkCocoa text-white">
+            Profile Details
+          </button>
+          <button onclick="switchAccountTab('appearance', this)" class="acc-tab w-full text-left px-4 py-2.5 rounded-xl text-xs font-semibold text-mutedText hover:text-darkCocoa hover:bg-cream">
+            Appearance & Themes
+          </button>
+          <button onclick="switchAccountTab('notifications', this)" class="acc-tab w-full text-left px-4 py-2.5 rounded-xl text-xs font-semibold text-mutedText hover:text-darkCocoa hover:bg-cream">
+            Notifications
+          </button>
+          <button onclick="switchAccountTab('security', this)" class="acc-tab w-full text-left px-4 py-2.5 rounded-xl text-xs font-semibold text-mutedText hover:text-darkCocoa hover:bg-cream">
+            Security & Auth
+          </button>
+          <button onclick="switchAccountTab('integrations', this)" class="acc-tab w-full text-left px-4 py-2.5 rounded-xl text-xs font-semibold text-mutedText hover:text-darkCocoa hover:bg-cream">
+            Connected Services
+          </button>
+        </div>
+
+        <!-- RIGHT TAB CONTENT -->
+        <div class="md:col-span-2 space-y-6">
+
+          <!-- TAB 1: PROFILE DETAILS -->
+          <div id="tabProfile" class="bg-white rounded-3xl border border-borderColor p-6 shadow-xs space-y-4">
+            <h2 class="font-bold text-sm text-darkCocoa">Personal Information</h2>
+            <div>
+              <label class="block text-xs font-semibold text-darkCocoa mb-1">Full Name</label>
+              <input type="text" value="Arthur King" class="w-full px-3.5 py-2.5 rounded-xl border border-borderColor bg-warmWhite text-xs text-darkCocoa focus:outline-none focus:border-cocoa">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-darkCocoa mb-1">Email Address</label>
+              <input type="email" value="arthur@drewof.dev" class="w-full px-3.5 py-2.5 rounded-xl border border-borderColor bg-warmWhite text-xs text-darkCocoa focus:outline-none focus:border-cocoa">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-darkCocoa mb-1">Bio / Role</label>
+              <input type="text" value="Product Designer & Fullstack Creator" class="w-full px-3.5 py-2.5 rounded-xl border border-borderColor bg-warmWhite text-xs text-darkCocoa focus:outline-none focus:border-cocoa">
+            </div>
+            <button onclick="alert('Profile details saved!')" class="px-5 py-2.5 rounded-xl bg-cocoa text-white text-xs font-semibold shadow-glass-button">
+              Save Changes
+            </button>
+          </div>
+
+          <!-- TAB 2: APPEARANCE -->
+          <div id="tabAppearance" class="hidden bg-white rounded-3xl border border-borderColor p-6 shadow-xs space-y-4">
+            <h2 class="font-bold text-sm text-darkCocoa">Theme Preferences</h2>
+            <div class="grid grid-cols-3 gap-3">
+              <div onclick="setThemeOption('light')" class="p-4 rounded-2xl border-2 border-cocoa bg-warmWhite text-center cursor-pointer shadow-xs">
+                <div class="text-2xl mb-1">☀️</div>
+                <div class="font-bold text-xs text-darkCocoa">White Chocolate</div>
+                <div class="text-[10px] text-mutedText">Light (Default)</div>
+              </div>
+              <div onclick="setThemeOption('dark')" class="p-4 rounded-2xl border border-borderColor bg-darkCocoa text-white text-center cursor-pointer opacity-80 hover:opacity-100">
+                <div class="text-2xl mb-1">🌙</div>
+                <div class="font-bold text-xs">Deep Cocoa</div>
+                <div class="text-[10px] text-cream">Dark Mode</div>
+              </div>
+              <div onclick="setThemeOption('system')" class="p-4 rounded-2xl border border-borderColor bg-cream text-center cursor-pointer hover:border-cocoa">
+                <div class="text-2xl mb-1">💻</div>
+                <div class="font-bold text-xs text-darkCocoa">System Aware</div>
+                <div class="text-[10px] text-mutedText">OS Synced</div>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-darkCocoa mb-1">Typography Preference</label>
+              <select class="w-full px-3.5 py-2.5 rounded-xl border border-borderColor bg-warmWhite text-xs text-darkCocoa">
+                <option value="inter">Inter (Modern & High Legibility)</option>
+                <option value="system">Native System Sans</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- TAB 3: NOTIFICATIONS -->
+          <div id="tabNotifications" class="hidden bg-white rounded-3xl border border-borderColor p-6 shadow-xs space-y-4">
+            <h2 class="font-bold text-sm text-darkCocoa">Notification Preferences</h2>
+            <div class="space-y-3 text-xs">
+              <label class="flex items-center justify-between p-3 rounded-xl border border-borderColor bg-warmWhite cursor-pointer">
+                <div>
+                  <div class="font-semibold text-darkCocoa">Customer Inquiries Alert</div>
+                  <div class="text-[10px] text-mutedText">Instant email whenever an inquiry arrives on your live store.</div>
+                </div>
+                <input type="checkbox" checked class="w-4 h-4 text-cocoa">
+              </label>
+              <label class="flex items-center justify-between p-3 rounded-xl border border-borderColor bg-warmWhite cursor-pointer">
+                <div>
+                  <div class="font-semibold text-darkCocoa">Project Deployment Status</div>
+                  <div class="text-[10px] text-mutedText">Notify when edge CDN builds succeed or fail.</div>
+                </div>
+                <input type="checkbox" checked class="w-4 h-4 text-cocoa">
+              </label>
+            </div>
+          </div>
+
+          <!-- TAB 4: SECURITY -->
+          <div id="tabSecurity" class="hidden bg-white rounded-3xl border border-borderColor p-6 shadow-xs space-y-4">
+            <h2 class="font-bold text-sm text-darkCocoa">Security & Authentication</h2>
+            <div>
+              <label class="block text-xs font-semibold text-darkCocoa mb-1">Current Password</label>
+              <input type="password" placeholder="••••••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-borderColor bg-warmWhite text-xs text-darkCocoa">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-darkCocoa mb-1">New Password</label>
+                <input type="password" placeholder="••••••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-borderColor bg-warmWhite text-xs text-darkCocoa">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-darkCocoa mb-1">Confirm Password</label>
+                <input type="password" placeholder="••••••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-borderColor bg-warmWhite text-xs text-darkCocoa">
+              </div>
+            </div>
+            <button onclick="alert('Password updated in sandbox!')" class="px-5 py-2.5 rounded-xl bg-darkCocoa text-white text-xs font-semibold">
+              Update Password
+            </button>
+
+            <div class="pt-4 border-t border-borderColor">
+              <h3 class="font-bold text-xs text-red-600 mb-1">Danger Zone</h3>
+              <p class="text-[11px] text-mutedText mb-3">Deleting your account will remove all project workspaces and stored data.</p>
+              <button onclick="handleDeleteAccount()" class="px-4 py-2 rounded-xl border border-red-300 text-red-600 hover:bg-red-50 text-xs font-semibold transition-colors">
+                Delete Account...
+              </button>
+            </div>
+          </div>
+
+          <!-- TAB 5: INTEGRATIONS -->
+          <div id="tabIntegrations" class="hidden bg-white rounded-3xl border border-borderColor p-6 shadow-xs space-y-4">
+            <h2 class="font-bold text-sm text-darkCocoa">Connected Services</h2>
+            <div class="space-y-3 text-xs">
+              <div class="p-3 rounded-xl border border-borderColor bg-warmWhite flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-xl">🐙</span>
+                  <div>
+                    <div class="font-semibold text-darkCocoa">GitHub Sync</div>
+                    <div class="text-[10px] text-mutedText">Push generated code repositories directly to git.</div>
+                  </div>
+                </div>
+                <button onclick="alert('GitHub OAuth flow simulated!')" class="px-3 py-1.5 rounded-lg border border-borderColor bg-white font-semibold">Connect</button>
+              </div>
+              <div class="p-3 rounded-xl border border-borderColor bg-warmWhite flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-xl">💳</span>
+                  <div>
+                    <div class="font-semibold text-darkCocoa">Stripe Payments</div>
+                    <div class="text-[10px] text-mutedText">Process online store checkout orders live.</div>
+                  </div>
+                </div>
+                <button onclick="alert('Stripe Connect onboarding simulated!')" class="px-3 py-1.5 rounded-lg border border-borderColor bg-white font-semibold">Connect</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    function switchAccountTab(tabName, btn) {
+      document.querySelectorAll('.acc-tab').forEach(b => {
+        b.className = "acc-tab w-full text-left px-4 py-2.5 rounded-xl text-xs font-semibold text-mutedText hover:text-darkCocoa hover:bg-cream";
+      });
+      btn.className = "acc-tab w-full text-left px-4 py-2.5 rounded-xl text-xs font-semibold bg-darkCocoa text-white";
+
+      ['profile', 'appearance', 'notifications', 'security', 'integrations'].forEach(t => {
+        const el = document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1));
+        if (el) el.classList.add('hidden');
+      });
+
+      const active = document.getElementById('tab' + tabName.charAt(0).toUpperCase() + tabName.slice(1));
+      if (active) active.classList.remove('hidden');
+    }
+
+    function setThemeOption(theme) {
+      alert(`Applied ${theme} theme preference across Drewof.`);
+    }
+
+    function handleDeleteAccount() {
+      if (confirm("Are you sure you want to delete your Drewof account? This cannot be undone.")) {
+        alert("Account deletion confirmed in demo mode.");
+      }
+    }
+  </script>
+</body>
+</html>

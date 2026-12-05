@@ -1,0 +1,332 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-serif: "Playfair Display", Georgia, serif;
+    --font-mono: "JetBrains Mono", monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #FBF9F5;
+    color: #2B2118;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    width: 100%;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #FBF9F5;
+    color: #2B2118;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    width: 100%;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: auto;
+  }
+
+  #root {
+    width: 100%;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dark html,
+  .dark body {
+    background-color: #1C1510;
+    color: #F6EFEB;
+  }
+
+  button,
+  a[role="button"] {
+    max-width: 100%;
+    line-height: 1.25;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    flex-shrink: 0;
+  }
+}
+
+.font-serif-display {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* iOS 27 Spatial Liquid Glass Header & Navigation System (GPU Layer Composited for 120fps Scroll) */
+.ios27-liquid-header {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(253, 249, 244, 0.72) 50%,
+    rgba(246, 238, 230, 0.80) 100%
+  );
+  backdrop-filter: blur(18px) saturate(185%);
+  -webkit-backdrop-filter: blur(18px) saturate(185%);
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  box-shadow:
+    0 10px 28px -6px rgba(43, 33, 24, 0.11),
+    0 2px 8px -1px rgba(43, 33, 24, 0.05),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+    inset 0 -1px 1.5px rgba(194, 120, 53, 0.16);
+}
+
+.dark .ios27-liquid-header {
+  background: linear-gradient(
+    135deg,
+    rgba(52, 39, 30, 0.86) 0%,
+    rgba(34, 25, 19, 0.76) 50%,
+    rgba(44, 32, 24, 0.82) 100%
+  );
+  backdrop-filter: blur(18px) saturate(185%);
+  -webkit-backdrop-filter: blur(18px) saturate(185%);
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 10px 28px -6px rgba(0, 0, 0, 0.5),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.22),
+    inset 0 -1px 1.5px rgba(226, 151, 82, 0.2);
+}
+
+.glass-nav,
+.ios-liquid-nav {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(251, 249, 245, 0.76) 100%
+  );
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  transform: translateZ(0);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 8px 24px -6px rgba(43, 33, 24, 0.08),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(232, 222, 212, 0.6);
+}
+
+.dark .glass-nav,
+.dark .ios-liquid-nav {
+  background: linear-gradient(
+    180deg,
+    rgba(44, 33, 26, 0.86) 0%,
+    rgba(28, 21, 16, 0.76) 100%
+  );
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  transform: translateZ(0);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 8px 24px -6px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* iOS 27 Liquid Glass Capsule & Segmented Control (Zero Nested Blur Overhead) */
+.ios-liquid-capsule {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(246, 239, 235, 0.56) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 4px 12px -2px rgba(43, 33, 24, 0.07),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+    inset 0 -1px 1px rgba(214, 199, 184, 0.42);
+}
+
+.dark .ios-liquid-capsule {
+  background: linear-gradient(
+    135deg,
+    rgba(56, 43, 34, 0.76) 0%,
+    rgba(36, 27, 21, 0.60) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 4px 12px -2px rgba(0, 0, 0, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.18);
+}
+
+/* Active Specular Pill Inside iOS 27 Liquid Glass Capsule */
+.ios-liquid-tab-active {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.99) 0%,
+    rgba(255, 249, 242, 0.92) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 1);
+  box-shadow:
+    0 3px 10px -1px rgba(43, 33, 24, 0.11),
+    0 1px 2px rgba(194, 120, 53, 0.10),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+  color: #2B2118;
+}
+
+.dark .ios-liquid-tab-active {
+  background: linear-gradient(
+    180deg,
+    rgba(194, 120, 53, 0.95) 0%,
+    rgba(156, 94, 38, 0.90) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  color: #FFFFFF;
+}
+
+/* iOS 27 Liquid Glass Popover & Sheet */
+.ios27-liquid-popover {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(251, 248, 243, 0.88) 100%
+  );
+  backdrop-filter: blur(20px) saturate(190%);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
+  transform: translateZ(0);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 16px 36px -8px rgba(43, 33, 24, 0.16),
+    inset 0 1.5px 1px rgba(255, 255, 255, 1);
+}
+
+/* Floating iOS 27 Liquid Glass Mobile Bottom Dock */
+.ios-liquid-dock {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(248, 242, 235, 0.76) 100%
+  );
+  backdrop-filter: blur(18px) saturate(185%);
+  -webkit-backdrop-filter: blur(18px) saturate(185%);
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 10px 28px -6px rgba(43, 33, 24, 0.16),
+    0 3px 10px -2px rgba(43, 33, 24, 0.07),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+    inset 0 -1px 1px rgba(214, 199, 184, 0.45);
+}
+
+.dark .ios-liquid-dock {
+  background: linear-gradient(
+    180deg,
+    rgba(48, 36, 28, 0.88) 0%,
+    rgba(30, 22, 17, 0.80) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 10px 28px -6px rgba(0, 0, 0, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+.glass-panel {
+  background: #FFFFFF;
+  border: 1px solid rgba(232, 222, 212, 0.9);
+}
+
+.hero-glow {
+  background: radial-gradient(circle at 50% 25%, rgba(226, 151, 82, 0.14) 0%, rgba(246, 239, 235, 0.48) 50%, transparent 80%);
+}
+
+.dark .hero-glow {
+  background: radial-gradient(circle at 50% 25%, rgba(194, 120, 53, 0.18) 0%, rgba(43, 33, 24, 0.4) 55%, transparent 85%);
+}
+
+.shadow-liquid {
+  box-shadow: 0 6px 20px -4px rgba(43, 33, 24, 0.07), 0 2px 4px -1px rgba(43, 33, 24, 0.04);
+}
+
+.shadow-liquid-lg {
+  box-shadow: 0 14px 34px -8px rgba(43, 33, 24, 0.11), 0 4px 10px 0 rgba(43, 33, 24, 0.04);
+}
+
+.shadow-glass-pill {
+  box-shadow: 0 2px 6px rgba(43, 33, 24, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.shadow-glass-button {
+  box-shadow: 0 4px 12px rgba(194, 120, 53, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* High-Performance Liquid Glass Buttons (Zero GPU Blur Lag on Mobile) */
+.btn-liquid-glass {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #9C7054 0%, #7B543C 100%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 4px 14px -2px rgba(139, 98, 72, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: background-color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-liquid-glass:hover {
+  background: linear-gradient(135deg, #A87A5D 0%, #8B6248 100%);
+}
+
+.btn-liquid-glass:active {
+  transform: translateY(1px);
+}
+
+.btn-liquid-glass-soft {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  border: 1px solid rgba(232, 222, 212, 0.95);
+  box-shadow: 0 2px 6px rgba(73, 55, 43, 0.05);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-liquid-glass-soft:hover {
+  background: #F6EFEB;
+  border-color: #8B6248;
+}
+
+.custom-scrollbar {
+  -webkit-overflow-scrolling: touch;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #E8DED4;
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #D6C7B8;
+}

@@ -1,0 +1,1247 @@
+<!DOCTYPE html><html lang="en" class="h-full"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DukaanAI — Creation Workspace</title>
+  <!-- Tailwind CSS CDN with configuration -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            chocolate: {
+              ground: '#FBF9F5',
+              surface: '#FFFFFF',
+              cream: '#F6EFEB',
+              creamDark: '#EFE6DE',
+              border: '#E8DED4',
+              borderStrong: '#D6C7B8',
+              cocoa: '#2B2118',
+              cocoaLight: '#48382B',
+              muted: '#7A6B5D',
+              amber: '#C27835',
+              amberHover: '#AA6528',
+              caramel: '#E29752',
+              caramelLight: '#FDF4EB'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          boxShadow: {
+            'liquid': '0 8px 30px -4px rgba(43, 33, 24, 0.08), 0 2px 4px -1px rgba(43, 33, 24, 0.04)',
+            'glass-pill': '0 2px 8px rgba(43, 33, 24, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8)',
+            'glass-button': '0 4px 14px rgba(194, 120, 53, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35)'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Playfair+Display:ital,wght@0,600;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    /* Liquid glass custom utilities */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+    }
+    .glass-input {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(8px);
+      border: 1px solid #E8DED4;
+    }
+
+    /* LIQUID GLASS BUTTONS WITH FLUID ANIMATION */
+    .btn-liquid-glass {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.1) 100%), #8B6248;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 8px 24px -4px rgba(139, 98, 72, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+      transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .btn-liquid-glass::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 220%;
+      height: 200%;
+      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.5) 0%, transparent 65%);
+      transform: rotate(25deg);
+      transition: all 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .btn-liquid-glass:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 32px -4px rgba(139, 98, 72, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.95);
+      border-color: rgba(255, 255, 255, 0.95);
+    }
+    .btn-liquid-glass:hover::before {
+      opacity: 1;
+      left: 25%;
+    }
+    .btn-liquid-glass:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 0 4px 12px rgba(139, 98, 72, 0.25);
+    }
+
+    .btn-liquid-glass-soft {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(232, 222, 212, 0.9);
+      box-shadow: 0 2px 8px rgba(73, 55, 43, 0.04), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+      transition: all 0.3s ease;
+    }
+    .btn-liquid-glass-soft:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.95);
+      border-color: #8B6248;
+      box-shadow: 0 6px 18px rgba(139, 98, 72, 0.15);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #E8DED4;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #D6C7B8;
+    }
+  </style>
+</head>
+<body class="h-full bg-chocolate-ground text-chocolate-cocoa font-sans antialiased overflow-hidden flex flex-col selection:bg-chocolate-caramelLight selection:text-chocolate-amber">
+
+  <!-- TOP APP HEADER -->
+  <header class="h-14 border-b border-chocolate-border bg-chocolate-surface/90 backdrop-blur-md flex items-center justify-between px-4 z-30 shrink-0">
+    <div class="flex items-center gap-3">
+      <!-- Back to Home -->
+      <a href="../home/HomeScreen.html" title="Back to DukaanAI Home" class="w-8 h-8 rounded-lg flex items-center justify-center text-chocolate-muted hover:text-chocolate-cocoa hover:bg-chocolate-cream transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      </a>
+
+      <!-- Brand Logo & Divider -->
+      <a href="../home/HomeScreen.html" class="flex items-center gap-2 pr-2 border-r border-chocolate-border">
+        <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-chocolate-amber to-chocolate-caramel flex items-center justify-center text-white font-bold text-sm shadow-glass-button">
+          D
+        </div>
+        <span class="font-bold text-sm tracking-tight text-chocolate-cocoa">Drewof</span>
+      </a>
+
+      <!-- Project Selector Dropdown -->
+      <div class="relative">
+        <button id="projectDropdownBtn" class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-chocolate-cream text-xs font-semibold text-chocolate-cocoa border border-transparent hover:border-chocolate-border transition-all">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="currentProjectTitle">Artisan Cocoa Roastery &amp; Cafe</span>
+          <span class="text-[10px] font-normal px-1.5 py-0.5 rounded bg-chocolate-creamDark text-chocolate-muted uppercase tracking-wider">Store</span>
+          <svg class="w-3.5 h-3.5 text-chocolate-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+        </button>
+
+        <!-- Project Switcher Menu -->
+        <div id="projectDropdownMenu" class="hidden absolute top-full left-0 mt-1 w-72 bg-chocolate-surface border border-chocolate-border rounded-xl shadow-liquid-lg p-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
+          <div class="text-[11px] font-semibold text-chocolate-muted uppercase px-2 py-1">Recent Projects</div>
+          <button onclick="switchProject(&#39;Artisan Cocoa Roastery&#39;, &#39;Store&#39;, &#39;business&#39;)" class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-chocolate-cream flex items-center justify-between text-xs text-chocolate-cocoa group">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <div>
+                <div class="font-medium">Artisan Cocoa Roastery</div>
+                <div class="text-[10px] text-chocolate-muted">Online Store • Updated 12m ago</div>
+              </div>
+            </div>
+            <span class="text-[10px] text-chocolate-amber font-medium opacity-0 group-hover:opacity-100">Switch</span>
+          </button>
+          <button onclick="switchProject(&#39;OmniInventory SaaS&#39;, &#39;Web App&#39;, &#39;anything&#39;)" class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-chocolate-cream flex items-center justify-between text-xs text-chocolate-cocoa group">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+              <div>
+                <div class="font-medium">OmniInventory SaaS</div>
+                <div class="text-[10px] text-chocolate-muted">Build Anything • Updated 1h ago</div>
+              </div>
+            </div>
+            <span class="text-[10px] text-chocolate-amber font-medium opacity-0 group-hover:opacity-100">Switch</span>
+          </button>
+          <button onclick="switchProject(&#39;Boutique Fashion Catalog&#39;, &#39;Catalog&#39;, &#39;business&#39;)" class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-chocolate-cream flex items-center justify-between text-xs text-chocolate-cocoa group">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+              <div>
+                <div class="font-medium">Boutique Fashion Catalog</div>
+                <div class="text-[10px] text-chocolate-muted">Product Catalog • Updated 3h ago</div>
+              </div>
+            </div>
+            <span class="text-[10px] text-chocolate-amber font-medium opacity-0 group-hover:opacity-100">Switch</span>
+          </button>
+          <div class="border-t border-chocolate-border my-1.5"></div>
+          <button onclick="openNewProjectModal()" class="w-full px-2.5 py-2 rounded-lg text-xs font-semibold text-chocolate-amber hover:bg-chocolate-caramelLight flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+            + Create New Project...
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center Mode Switchers: Preview vs Code vs Scene/Game -->
+    <div class="flex items-center gap-1 bg-chocolate-cream p-1 rounded-xl border border-chocolate-border">
+      <button id="viewPreviewTab" onclick="setWorkspaceTab(&#39;preview&#39;)" class="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-white text-chocolate-cocoa shadow-glass-pill">
+        <svg class="w-3.5 h-3.5 text-chocolate-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.264 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+        Live Preview
+      </button>
+      <button id="viewCodeTab" onclick="setWorkspaceTab(&#39;code&#39;)" class="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-all text-chocolate-muted hover:text-chocolate-cocoa">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+        View Code
+      </button>
+      <button id="view3dTab" onclick="setWorkspaceTab(&#39;3d&#39;)" class="hidden items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-all text-chocolate-muted hover:text-chocolate-cocoa">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+        3D Scene
+      </button>
+    </div>
+
+    <!-- Right Actions: Version, Share, Publish -->
+    <div class="flex items-center gap-2">
+      <!-- Version History -->
+      <button onclick="toggleVersionDrawer()" class="px-2.5 py-1.5 rounded-lg border border-chocolate-border hover:bg-chocolate-cream text-xs font-medium text-chocolate-muted hover:text-chocolate-cocoa flex items-center gap-1.5 transition-colors" title="Version History">
+        <svg class="w-3.5 h-3.5 text-chocolate-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        <span class="hidden sm:inline">v2.4 (Saved)</span>
+      </button>
+
+      <!-- Share Project Sheet Trigger -->
+      <button onclick="openShareModal()" class="btn-liquid-glass-soft px-3.5 py-1.5 rounded-xl text-xs font-semibold text-chocolate-cocoa flex items-center gap-1.5 cursor-pointer">
+        <svg class="w-3.5 h-3.5 text-chocolate-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
+        Share
+      </button>
+
+      <!-- Publish Control Trigger -->
+      <button onclick="openPublishModal()" class="btn-liquid-glass px-4 py-1.5 rounded-xl text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+        Publish
+      </button>
+
+      <!-- Profile Avatar -->
+      <a href="../business-tools/BusinessToolsSuite.html#settings" title="Account &amp; Settings" class="w-8 h-8 rounded-full border border-chocolate-border bg-chocolate-cream flex items-center justify-center text-xs font-bold text-chocolate-cocoa ml-1">
+        AK
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE LAYOUT (SPLIT PANE) -->
+  <div class="flex-1 flex overflow-hidden">
+
+    <!-- LEFT PANE: AI CONVERSATION & PROMPT COMPOSER -->
+    <aside id="chatSidebar" class="w-96 lg:w-[420px] bg-chocolate-surface border-r border-chocolate-border flex flex-col shrink-0 z-20 transition-all duration-300">
+      
+      <!-- Chat Sub-header -->
+      <div class="p-3 border-b border-chocolate-border flex items-center justify-between bg-chocolate-ground/60">
+        <div class="flex items-center gap-2">
+          <div class="w-2 h-2 rounded-full bg-chocolate-amber"></div>
+          <span class="text-xs font-semibold text-chocolate-cocoa">DukaanAI Co-pilot</span>
+          <span class="text-[10px] text-chocolate-muted bg-white border border-chocolate-border px-1.5 py-0.5 rounded">GPT-5o + Dukaan Engine</span>
+        </div>
+        <button onclick="clearChatHistory()" class="text-[11px] text-chocolate-muted hover:text-chocolate-cocoa px-1.5 py-0.5 rounded hover:bg-chocolate-cream">
+          Clear
+        </button>
+      </div>
+
+      <!-- Conversation History Stream -->
+      <div id="chatMessageStream" class="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar text-xs">
+        
+        <!-- Welcome Prompt -->
+        <div class="bg-chocolate-cream/60 border border-chocolate-border rounded-xl p-3.5 space-y-2">
+          <div class="flex items-center gap-2 text-chocolate-amber font-semibold text-[11px]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+            Workspace Initialized
+          </div>
+          <p class="text-chocolate-cocoa leading-relaxed">
+            Welcome back! I have loaded your <strong class="text-chocolate-cocoa font-bold">Artisan Cocoa Roastery &amp; Cafe</strong> project. You can ask me to modify any section, inject ecommerce payment flows, change styling to match white-chocolate luxury aesthetic, or switch to Build Anything mode.
+          </p>
+        </div>
+
+        <!-- User Message -->
+        <div class="flex gap-2.5 items-start justify-end">
+          <div class="bg-chocolate-amber text-white p-3 rounded-2xl rounded-tr-none max-w-[85%] shadow-sm">
+            <p>Add a signature Single-Origin Tasting flight section and improve the warm chocolate tones on the call-to-action button.</p>
+          </div>
+          <div class="w-6 h-6 rounded-full bg-chocolate-cocoa text-white text-[10px] flex items-center justify-center font-bold shrink-0 mt-1">
+            AK
+          </div>
+        </div>
+
+        <!-- AI Response with Thinking badge -->
+        <div class="flex gap-2.5 items-start">
+          <div class="w-6 h-6 rounded-lg bg-chocolate-cream border border-chocolate-border flex items-center justify-center text-chocolate-amber text-xs font-bold shrink-0 mt-1 shadow-sm">
+            D
+          </div>
+          <div class="space-y-2 max-w-[88%]">
+            <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-chocolate-cream border border-chocolate-border text-[10px] text-chocolate-muted">
+              <svg class="w-3 h-3 text-chocolate-amber animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+              <span>Thought for 4.2s • Applied 2 files</span>
+            </div>
+            
+            <div class="bg-chocolate-surface border border-chocolate-border rounded-xl p-3.5 space-y-2 shadow-liquid">
+              <p class="text-chocolate-cocoa leading-relaxed">
+                I&#39;ve updated your live storefront with:
+              </p>
+              <ul class="list-disc pl-4 space-y-1 text-chocolate-cocoaLight">
+                <li>3-tier <strong>Single-Origin Tasting Flight</strong> cards with origin tags (Madagascar, Ecuador, Ghana).</li>
+                <li>Refined <strong>liquid-glass button styling</strong> with warm white chocolate specular sheen and amber hover state.</li>
+                <li>Responsive mobile carousel view with real currency pricing.</li>
+              </ul>
+
+              <!-- Preview Card Component -->
+              <div class="mt-3 p-2.5 rounded-lg bg-chocolate-ground border border-chocolate-border flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <div class="w-8 h-8 rounded bg-chocolate-cream border border-chocolate-border flex items-center justify-center text-chocolate-amber">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                  </div>
+                  <div>
+                    <div class="font-semibold text-chocolate-cocoa">ArtisanStore.v2.4.html</div>
+                    <div class="text-[10px] text-emerald-600 font-medium">Ready in preview canvas</div>
+                  </div>
+                </div>
+                <button onclick="setWorkspaceTab(&#39;code&#39;)" class="text-[11px] font-semibold text-chocolate-amber hover:underline flex items-center gap-1">
+                  <span>&lt;/&gt; View Code</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- PROMPT COMPOSER AREA (LOVABLE INSPIRED) -->
+      <div class="p-3 border-t border-chocolate-border bg-chocolate-surface">
+        
+        <!-- Attached Files Bar (Conditional) -->
+        <div id="attachedFilesContainer" class="hidden pb-2 flex flex-wrap gap-1.5 items-center">
+          <div class="flex items-center gap-1.5 bg-chocolate-cream border border-chocolate-border px-2 py-1 rounded-md text-[11px] text-chocolate-cocoa">
+            <svg class="w-3 h-3 text-chocolate-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+            <span id="attachedFileName">sketch_ui_wireframe.jpg</span>
+            <button onclick="removeAttachment()" class="text-chocolate-muted hover:text-red-500 ml-1">×</button>
+          </div>
+        </div>
+
+        <div class="border border-chocolate-border rounded-2xl bg-chocolate-ground focus-within:border-chocolate-amber focus-within:ring-2 focus-within:ring-chocolate-amber/20 transition-all p-2.5">
+          <!-- Textarea -->
+          <textarea id="promptInput" rows="2" placeholder="Ask DukaanAI to change design, add products, generate pages..." class="w-full bg-transparent text-xs text-chocolate-cocoa placeholder-chocolate-muted resize-none focus:outline-none custom-scrollbar leading-relaxed"></textarea>
+          
+          <!-- Bottom Composer Toolbar -->
+          <div class="flex items-center justify-between pt-2 border-t border-chocolate-border/60">
+            <div class="flex items-center gap-1.5">
+              
+              <!-- File Attachment Pill -->
+              <input type="file" id="fileUploadInput" class="hidden" onchange="handleFileUpload(event)">
+              <button onclick="document.getElementById(&#39;fileUploadInput&#39;).click()" title="Add Image or File attachment" class="w-7 h-7 rounded-lg text-chocolate-muted hover:text-chocolate-cocoa hover:bg-chocolate-cream flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+              </button>
+              
+              <button onclick="simulateAddAttachment()" title="Attach Reference UI Mockup" class="w-7 h-7 rounded-lg text-chocolate-muted hover:text-chocolate-cocoa hover:bg-chocolate-cream flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+              </button>
+
+              <!-- Voice Input Button -->
+              <button id="voiceBtn" onclick="toggleVoiceInput()" title="Voice Dictation" class="w-7 h-7 rounded-lg text-chocolate-muted hover:text-chocolate-cocoa hover:bg-chocolate-cream flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+              </button>
+
+              <!-- Mode Toggle: Fast / Plan -->
+              <div class="flex items-center bg-chocolate-cream rounded-md p-0.5 border border-chocolate-border ml-1">
+                <button id="modePlanBtn" onclick="toggleGenerationMode(&#39;plan&#39;)" class="px-2 py-0.5 rounded text-[10px] font-semibold bg-white text-chocolate-cocoa shadow-xs">Plan</button>
+                <button id="modeFastBtn" onclick="toggleGenerationMode(&#39;fast&#39;)" class="px-2 py-0.5 rounded text-[10px] font-semibold text-chocolate-muted hover:text-chocolate-cocoa">Fast</button>
+              </div>
+            </div>
+
+            <!-- Send Button -->
+            <button id="sendPromptBtn" onclick="handleSendPrompt()" class="w-7 h-7 rounded-lg bg-chocolate-cocoa hover:bg-chocolate-amber text-white flex items-center justify-center shadow-glass-pill transition-all">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+            </button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-[10px] text-chocolate-muted mt-1.5 px-1">
+          <span>Tip: Shift+Enter for new line</span>
+          <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Engine Online</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT PANE: WORKSPACE VIEWPORT (PREVIEW OR CODE OR 3D) -->
+    <main class="flex-1 flex flex-col bg-chocolate-ground overflow-hidden relative">
+
+      <!-- PREVIEW CONTROL BAR (Device Switchers, URL bar, Reload) -->
+      <div id="previewToolbar" class="h-11 border-b border-chocolate-border bg-white/70 backdrop-blur-md px-4 flex items-center justify-between shrink-0">
+        <!-- Left: URL bar emulator -->
+        <div class="flex items-center gap-2 flex-1 max-w-md">
+          <button onclick="reloadPreview()" class="w-6 h-6 rounded hover:bg-chocolate-cream flex items-center justify-center text-chocolate-muted hover:text-chocolate-cocoa" title="Reload iframe preview">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+          </button>
+          <div class="flex-1 bg-chocolate-ground border border-chocolate-border rounded-lg px-2.5 py-1 flex items-center justify-between text-[11px] text-chocolate-muted">
+            <div class="flex items-center gap-1.5 truncate">
+              <svg class="w-3 h-3 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+              <span id="previewUrlText" class="truncate font-mono">https://artisan-cocoa.dukaan.store/preview</span>
+            </div>
+            <button onclick="copyPreviewUrl()" class="text-chocolate-muted hover:text-chocolate-amber ml-1" title="Copy preview link">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Center: Responsive Breakpoint Toggles -->
+        <div class="flex items-center gap-1 bg-chocolate-cream p-1 rounded-lg border border-chocolate-border">
+          <button id="bpDesktop" onclick="setPreviewBreakpoint(&#39;desktop&#39;)" title="Desktop View (1280px)" class="p-1 rounded bg-white text-chocolate-cocoa shadow-xs">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+          </button>
+          <button id="bpTablet" onclick="setPreviewBreakpoint(&#39;tablet&#39;)" title="Tablet View (768px)" class="p-1 rounded text-chocolate-muted hover:text-chocolate-cocoa">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+          </button>
+          <button id="bpMobile" onclick="setPreviewBreakpoint(&#39;mobile&#39;)" title="Mobile View (390px)" class="p-1 rounded text-chocolate-muted hover:text-chocolate-cocoa">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+          </button>
+        </div>
+
+        <!-- Right: Open in new tab & Inspect elements -->
+        <div class="flex items-center gap-1.5">
+          <a href="../mobile-workspace/MobileCreationWorkspace.html" class="text-[11px] font-medium text-chocolate-muted hover:text-chocolate-cocoa px-2 py-1 rounded hover:bg-chocolate-cream flex items-center gap-1">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            Mobile Screen
+          </a>
+        </div>
+      </div>
+
+      <!-- VIEW 1: LIVE INTERACTIVE PREVIEW CANVASES -->
+      <div id="previewContainer" class="flex-1 overflow-auto flex items-center justify-center p-6 bg-[#F2EDE8]/60 custom-scrollbar">
+        <!-- Interactive Mock Canvas Container (Responds to Breakpoint Toggles) -->
+        <div id="previewFrameWrapper" class="w-full h-full bg-white rounded-2xl shadow-liquid border border-chocolate-border overflow-hidden flex flex-col transition-all duration-300">
+          
+          <!-- Mock Website Navbar -->
+          <nav class="h-16 border-b border-chocolate-border px-6 flex items-center justify-between bg-chocolate-surface/95 backdrop-blur-md sticky top-0 z-10">
+            <div class="flex items-center gap-6">
+              <span class="font-serif text-lg font-bold text-chocolate-cocoa tracking-wide">MAISON DU CACAO</span>
+              <div class="hidden md:flex items-center gap-5 text-xs font-medium text-chocolate-cocoaLight">
+                <a href="#single-origin" class="hover:text-chocolate-amber transition-colors">Single Origin</a>
+                <a href="#tasting-flights" class="text-chocolate-amber font-semibold">Tasting Flights</a>
+                <a href="#patisserie" class="hover:text-chocolate-amber transition-colors">Patisserie</a>
+                <a href="#workshops" class="hover:text-chocolate-amber transition-colors">Roastery Workshops</a>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <button onclick="toggleStoreCart()" class="relative px-3 py-1.5 rounded-full border border-chocolate-border bg-chocolate-cream hover:bg-white text-xs font-semibold text-chocolate-cocoa flex items-center gap-1.5 transition-all shadow-xs">
+                <svg class="w-3.5 h-3.5 text-chocolate-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                <span>Cart</span>
+                <span id="cartCountBadge" class="w-4 h-4 rounded-full bg-chocolate-amber text-white text-[10px] flex items-center justify-center font-bold">2</span>
+              </button>
+              <button onclick="simulateOrderCheckout()" class="px-4 py-1.5 rounded-full bg-chocolate-cocoa hover:bg-chocolate-amber text-white text-xs font-semibold shadow-glass-button transition-all">
+                Order Now
+              </button>
+            </div>
+          </nav>
+
+          <!-- Mock Website Hero -->
+          <div class="flex-1 overflow-y-auto custom-scrollbar">
+            <section class="relative px-6 py-12 lg:py-16 bg-gradient-to-b from-chocolate-cream/50 to-white flex flex-col items-center text-center">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-chocolate-caramelLight border border-chocolate-border text-[11px] font-semibold text-chocolate-amber mb-4">
+                ★ 2026 International Chocolate Award Winner
+              </span>
+              <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-chocolate-cocoa max-w-2xl leading-tight">
+                Crafted from bean to bar with <span class="italic text-chocolate-amber">pure passion</span>.
+              </h1>
+              <p class="text-sm text-chocolate-muted max-w-lg mt-3 leading-relaxed">
+                Single-origin Venezuelan and Madagascar cocoa beans, slow-roasted over beechwood and tempered by master chocolatiers.
+              </p>
+              
+              <div class="flex items-center gap-3 mt-6">
+                <button class="px-6 py-2.5 rounded-full bg-gradient-to-r from-chocolate-amber to-chocolate-caramel text-white font-semibold text-xs shadow-glass-button hover:opacity-95 transition-all">
+                  Explore Tasting Flights
+                </button>
+                <button class="px-6 py-2.5 rounded-full border border-chocolate-border bg-white text-chocolate-cocoa font-semibold text-xs shadow-glass-pill hover:bg-chocolate-cream transition-all">
+                  Reserve Roastery Tour
+                </button>
+              </div>
+
+              <!-- Product Feature Grid (Generated Live) -->
+              <div class="w-full max-w-5xl mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+                
+                <!-- Product Card 1 -->
+                <div class="rounded-2xl border border-chocolate-border bg-white p-5 shadow-sm hover:shadow-liquid transition-all flex flex-col justify-between group">
+                  <div>
+                    <div class="h-36 rounded-xl bg-gradient-to-tr from-amber-100 to-amber-50 border border-chocolate-border/60 flex items-center justify-center relative overflow-hidden mb-4">
+                      <span class="text-4xl group-hover:scale-110 transition-transform">🍫</span>
+                      <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-chocolate-cocoa text-white text-[10px] font-semibold">Madagascar 72%</span>
+                    </div>
+                    <h3 class="font-bold text-sm text-chocolate-cocoa">Sambirano Wild Red Fruit</h3>
+                    <p class="text-xs text-chocolate-muted mt-1 leading-normal">Notes of raspberry, pink peppercorn, and floral honey finish.</p>
+                  </div>
+                  <div class="flex items-center justify-between mt-5 pt-3 border-t border-chocolate-border">
+                    <span class="font-bold text-sm text-chocolate-cocoa">$14.50</span>
+                    <button onclick="addToCart(&#39;Sambirano Wild Red Fruit&#39;, 14.50)" class="px-3 py-1.5 rounded-lg bg-chocolate-cream hover:bg-chocolate-amber hover:text-white text-xs font-semibold text-chocolate-cocoa transition-all">
+                      + Add
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="rounded-2xl border border-chocolate-border bg-white p-5 shadow-sm hover:shadow-liquid transition-all flex flex-col justify-between group ring-1 ring-chocolate-amber/30">
+                  <div>
+                    <div class="h-36 rounded-xl bg-gradient-to-tr from-orange-100 to-amber-50 border border-chocolate-border/60 flex items-center justify-center relative overflow-hidden mb-4">
+                      <span class="text-4xl group-hover:scale-110 transition-transform">☕</span>
+                      <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-chocolate-amber text-white text-[10px] font-semibold">Bestseller</span>
+                    </div>
+                    <h3 class="font-bold text-sm text-chocolate-cocoa">Single-Origin Tasting Flight</h3>
+                    <p class="text-xs text-chocolate-muted mt-1 leading-normal">Curated box of 4 micro-batch bars paired with cupping notes &amp; map.</p>
+                  </div>
+                  <div class="flex items-center justify-between mt-5 pt-3 border-t border-chocolate-border">
+                    <span class="font-bold text-sm text-chocolate-cocoa">$38.00</span>
+                    <button onclick="addToCart(&#39;Single-Origin Tasting Flight&#39;, 38.00)" class="px-3 py-1.5 rounded-lg bg-chocolate-amber text-white hover:bg-chocolate-amberHover text-xs font-semibold transition-all">
+                      + Add
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div class="rounded-2xl border border-chocolate-border bg-white p-5 shadow-sm hover:shadow-liquid transition-all flex flex-col justify-between group">
+                  <div>
+                    <div class="h-36 rounded-xl bg-gradient-to-tr from-yellow-100 to-amber-50 border border-chocolate-border/60 flex items-center justify-center relative overflow-hidden mb-4">
+                      <span class="text-4xl group-hover:scale-110 transition-transform">🍪</span>
+                      <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-chocolate-cocoa text-white text-[10px] font-semibold">White Chocolate 38%</span>
+                    </div>
+                    <h3 class="font-bold text-sm text-chocolate-cocoa">Tahitian Vanilla Velvet Bar</h3>
+                    <p class="text-xs text-chocolate-muted mt-1 leading-normal">Pure unrefined cocoa butter, raw cane sugar, and real vanilla bean specks.</p>
+                  </div>
+                  <div class="flex items-center justify-between mt-5 pt-3 border-t border-chocolate-border">
+                    <span class="font-bold text-sm text-chocolate-cocoa">$12.00</span>
+                    <button onclick="addToCart(&#39;Tahitian Vanilla Velvet Bar&#39;, 12.00)" class="px-3 py-1.5 rounded-lg bg-chocolate-cream hover:bg-chocolate-amber hover:text-white text-xs font-semibold text-chocolate-cocoa transition-all">
+                      + Add
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Customer Testimonial / Trust banner -->
+              <div class="w-full max-w-4xl mt-12 p-6 rounded-2xl bg-chocolate-cream/60 border border-chocolate-border flex flex-col md:flex-row items-center justify-between gap-4 text-left">
+                <div>
+                  <h4 class="font-serif font-bold text-sm text-chocolate-cocoa">Freshly roasted weekly in Portland, Oregon</h4>
+                  <p class="text-xs text-chocolate-muted mt-0.5">Complimentary insulated carbon-neutral shipping on orders over $50.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-chocolate-cocoa">4.9 / 5.0 rating</span>
+                  <span class="text-amber-500">★★★★★</span>
+                </div>
+              </div>
+
+            </section>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- VIEW 2: CODE WORKSPACE (COLLAPSIBLE FILE EXPLORER + MONACO EDITOR MOCK) -->
+      <div id="codeWorkspaceContainer" class="hidden flex-1 flex bg-[#1E1E1E] text-[#D4D4D4] font-mono text-xs overflow-hidden">
+        
+        <!-- Left File Explorer -->
+        <div class="w-64 border-r border-[#333333] bg-[#252526] flex flex-col shrink-0">
+          <div class="p-2.5 uppercase tracking-wider text-[10px] text-[#858585] font-semibold border-b border-[#333333] flex items-center justify-between">
+            <span>Explorer</span>
+            <span class="text-[#858585]">DukaanAI-v2.4</span>
+          </div>
+          <div class="flex-1 overflow-y-auto p-2 space-y-1 text-xs">
+            <div class="flex items-center gap-2 px-2 py-1 text-white font-medium">
+              <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path></svg>
+              <span>src / components</span>
+            </div>
+            <button onclick="selectCodeFile(&#39;HeroSection.html&#39;)" class="w-full text-left pl-6 pr-2 py-1 rounded hover:bg-[#2A2D2E] text-[#CCCCCC] flex items-center gap-2">
+              <span class="text-orange-400 font-bold">&lt;/&gt;</span> HeroSection.html
+            </button>
+            <button onclick="selectCodeFile(&#39;ProductCatalog.html&#39;)" class="w-full text-left pl-6 pr-2 py-1 rounded bg-[#37373D] text-white flex items-center gap-2">
+              <span class="text-orange-400 font-bold">&lt;/&gt;</span> ProductCatalog.html
+            </button>
+            <button onclick="selectCodeFile(&#39;CheckoutModal.html&#39;)" class="w-full text-left pl-6 pr-2 py-1 rounded hover:bg-[#2A2D2E] text-[#CCCCCC] flex items-center gap-2">
+              <span class="text-orange-400 font-bold">&lt;/&gt;</span> CheckoutModal.html
+            </button>
+            <button onclick="selectCodeFile(&#39;tailwind.config.js&#39;)" class="w-full text-left pl-6 pr-2 py-1 rounded hover:bg-[#2A2D2E] text-[#CCCCCC] flex items-center gap-2">
+              <span class="text-yellow-400 font-bold">JS</span> tailwind.config.js
+            </button>
+            <button onclick="selectCodeFile(&#39;DESIGN.md&#39;)" class="w-full text-left pl-6 pr-2 py-1 rounded hover:bg-[#2A2D2E] text-[#CCCCCC] flex items-center gap-2">
+              <span class="text-blue-400 font-bold">M↓</span> DESIGN.md
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Code Editor View -->
+        <div class="flex-1 flex flex-col bg-[#1E1E1E]">
+          <!-- Tab bar -->
+          <div class="h-9 bg-[#252526] border-b border-[#333333] flex items-center px-2 gap-1 text-[11px]">
+            <div class="bg-[#1E1E1E] text-white px-3 py-1.5 border-t-2 border-chocolate-amber flex items-center gap-2">
+              <span class="text-orange-400 font-bold">&lt;/&gt;</span>
+              <span id="currentCodeTabName">ProductCatalog.html</span>
+              <span class="text-[#858585] hover:text-white cursor-pointer ml-1">×</span>
+            </div>
+          </div>
+          <!-- Code Content Area -->
+          <div class="flex-1 overflow-auto p-4 custom-scrollbar leading-relaxed">
+            <pre class="text-[#9CDCFE]"><span class="text-[#6A9955]">&lt;!-- DukaanAI Generated Clean Semantic Component --&gt;</span>
+<span class="text-[#808080]">&lt;</span><span class="text-[#569CD6]">section</span> <span class="text-[#9CDCFE]">id</span>=<span class="text-[#CE9178]">&#34;tasting-flights&#34;</span> <span class="text-[#9CDCFE]">class</span>=<span class="text-[#CE9178]">&#34;py-12 bg-chocolate-surface text-chocolate-cocoa&#34;</span><span class="text-[#808080]">&gt;</span>
+  <span class="text-[#808080]">&lt;</span><span class="text-[#569CD6]">div</span> <span class="text-[#9CDCFE]">class</span>=<span class="text-[#CE9178]">&#34;max-w-6xl mx-auto px-4&#34;</span><span class="text-[#808080]">&gt;</span>
+    <span class="text-[#808080]">&lt;</span><span class="text-[#569CD6]">h2</span> <span class="text-[#9CDCFE]">class</span>=<span class="text-[#CE9178]">&#34;font-serif text-3xl font-bold text-chocolate-cocoa&#34;</span><span class="text-[#808080]">&gt;</span>Single-Origin Flights<span class="text-[#808080]">&lt;/</span><span class="text-[#569CD6]">h2</span><span class="text-[#808080]">&gt;</span>
+    <span class="text-[#808080]">&lt;</span><span class="text-[#569CD6]">div</span> <span class="text-[#9CDCFE]">class</span>=<span class="text-[#CE9178]">&#34;grid grid-cols-1 md:grid-cols-3 gap-6 mt-6&#34;</span><span class="text-[#808080]">&gt;</span>
+      <span class="text-[#808080]">&lt;</span><span class="text-[#569CD6]">div</span> <span class="text-[#9CDCFE]">class</span>=<span class="text-[#CE9178]">&#34;rounded-2xl border border-chocolate-border p-5 bg-white shadow-liquid&#34;</span><span class="text-[#808080]">&gt;</span>
+        <span class="text-[#808080]">&lt;</span><span class="text-[#569CD6]">span</span> <span class="text-[#9CDCFE]">class</span>=<span class="text-[#CE9178]">&#34;text-xs font-bold text-chocolate-amber&#34;</span><span class="text-[#808080]">&gt;</span>Madagascar 72%<span class="text-[#808080]">&lt;/</span><span class="text-[#569CD6]">span</span><span class="text-[#808080]">&gt;</span>
+        <span class="text-[#808080]">&lt;</span><span class="text-[#569CD6]">button</span> <span class="text-[#9CDCFE]">onclick</span>=<span class="text-[#CE9178]">&#34;addToCart(this)&#34;</span> <span class="text-[#9CDCFE]">class</span>=<span class="text-[#CE9178]">&#34;mt-4 px-4 py-2 rounded-lg bg-chocolate-amber text-white&#34;</span><span class="text-[#808080]">&gt;</span>
+          Add to Cart ($14.50)
+        <span class="text-[#808080]">&lt;/</span><span class="text-[#569CD6]">button</span><span class="text-[#808080]">&gt;</span>
+      <span class="text-[#808080]">&lt;/</span><span class="text-[#569CD6]">div</span><span class="text-[#808080]">&gt;</span>
+    <span class="text-[#808080]">&lt;/</span><span class="text-[#569CD6]">div</span><span class="text-[#808080]">&gt;</span>
+  <span class="text-[#808080]">&lt;/</span><span class="text-[#569CD6]">div</span><span class="text-[#808080]">&gt;</span>
+<span class="text-[#808080]">&lt;/</span><span class="text-[#569CD6]">section</span><span class="text-[#808080]">&gt;</span></pre>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- MODAL: PROJECT CREATION HUB (BUSINESS BUILDER + BUILD ANYTHING CATEGORIES) -->
+  <div id="newProjectModal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-chocolate-surface border border-chocolate-border rounded-2xl shadow-liquid-lg w-full max-w-3xl max-h-[921px] overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      
+      <!-- Modal Header -->
+      <div class="p-5 border-b border-chocolate-border flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-bold text-chocolate-cocoa">Create New Project</h2>
+          <p class="text-xs text-chocolate-muted mt-0.5">Select a business type or launch the unbounded digital builder</p>
+        </div>
+        <button onclick="closeNewProjectModal()" class="w-8 h-8 rounded-lg hover:bg-chocolate-cream flex items-center justify-center text-chocolate-muted hover:text-chocolate-cocoa text-lg">
+          ×
+        </button>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="px-5 pt-3 pb-1 border-b border-chocolate-border bg-chocolate-ground flex items-center gap-2">
+        <button id="catFilterAll" onclick="filterCreationCat(&#39;all&#39;)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-chocolate-border text-chocolate-cocoa shadow-xs">
+          All Types (11)
+        </button>
+        <button id="catFilterBusiness" onclick="filterCreationCat(&#39;business&#39;)" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-chocolate-muted hover:text-chocolate-cocoa">
+          Business Builder (5)
+        </button>
+        <button id="catFilterAnything" onclick="filterCreationCat(&#39;anything&#39;)" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-chocolate-muted hover:text-chocolate-cocoa">
+          Build Anything (6)
+        </button>
+      </div>
+
+      <!-- Categories Grid -->
+      <div class="p-5 overflow-y-auto custom-scrollbar flex-1 space-y-6">
+        
+        <!-- SECTION A: BUSINESS BUILDER -->
+        <div id="secBusinessGroup">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <h3 class="text-xs font-bold text-chocolate-cocoa uppercase tracking-wider">Business Builder</h3>
+            <span class="text-[11px] text-chocolate-muted">(Primary Identity)</span>
+          </div>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            <!-- Business Card 1 -->
+            <div onclick="selectCreationTemplate(&#39;Business Website&#39;, &#39;Corporate &amp; services online presence with quote engine&#39;, &#39;business&#39;)" class="p-3.5 rounded-xl border border-chocolate-border hover:border-chocolate-amber bg-chocolate-ground hover:bg-white cursor-pointer transition-all hover:shadow-liquid group">
+              <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg mb-2.5">
+                🏢
+              </div>
+              <h4 class="font-bold text-xs text-chocolate-cocoa group-hover:text-chocolate-amber">Business Website</h4>
+              <p class="text-[11px] text-chocolate-muted mt-1 leading-normal">Hero, value props, lead forms, inquiry booking, and service catalog.</p>
+            </div>
+
+            <!-- Business Card 2 -->
+            <div onclick="selectCreationTemplate(&#39;Online Store&#39;, &#39;Full ecommerce with payment gateway, carts, and inventory&#39;, &#39;business&#39;)" class="p-3.5 rounded-xl border border-chocolate-border hover:border-chocolate-amber bg-chocolate-ground hover:bg-white cursor-pointer transition-all hover:shadow-liquid group">
+              <div class="w-9 h-9 rounded-lg bg-amber-100 text-chocolate-amber flex items-center justify-center text-lg mb-2.5">
+                🛍️
+              </div>
+              <h4 class="font-bold text-xs text-chocolate-cocoa group-hover:text-chocolate-amber">Online Store</h4>
+              <p class="text-[11px] text-chocolate-muted mt-1 leading-normal">Product variants, checkout flow, coupons, order tracking, and stock.</p>
+            </div>
+
+            <!-- Business Card 3 -->
+            <div onclick="selectCreationTemplate(&#39;Restaurant &amp; Cafe&#39;, &#39;Digital menu, table reservation, and takeout ordering&#39;, &#39;business&#39;)" class="p-3.5 rounded-xl border border-chocolate-border hover:border-chocolate-amber bg-chocolate-ground hover:bg-white cursor-pointer transition-all hover:shadow-liquid group">
+              <div class="w-9 h-9 rounded-lg bg-orange-100 text-orange-700 flex items-center justify-center text-lg mb-2.5">
+                ☕
+              </div>
+              <h4 class="font-bold text-xs text-chocolate-cocoa group-hover:text-chocolate-amber">Restaurant &amp; Cafe</h4>
+              <p class="text-[11px] text-chocolate-muted mt-1 leading-normal">Interactive menu, dietary tags, table booking, and delivery links.</p>
+            </div>
+
+            <!-- Business Card 4 -->
+            <div onclick="selectCreationTemplate(&#39;Product Catalog&#39;, &#39;Visual wholesale &amp; retail catalog with quote requests&#39;, &#39;business&#39;)" class="p-3.5 rounded-xl border border-chocolate-border hover:border-chocolate-amber bg-chocolate-ground hover:bg-white cursor-pointer transition-all hover:shadow-liquid group">
+              <div class="w-9 h-9 rounded-lg bg-yellow-100 text-yellow-800 flex items-center justify-center text-lg mb-2.5">
+                📖
+              </div>
+              <h4 class="font-bold text-xs text-chocolate-cocoa group-hover:text-chocolate-amber">Product Catalog</h4>
+              <p class="text-[11px] text-chocolate-muted mt-1 leading-normal">High-res gallery, SKU breakdown, PDF exports, and bulk pricing.</p>
+            </div>
+
+            <!-- Business Card 5 -->
+            <div onclick="selectCreationTemplate(&#39;Service Website&#39;, &#39;Appointment scheduling and client consultation intake&#39;, &#39;business&#39;)" class="p-3.5 rounded-xl border border-chocolate-border hover:border-chocolate-amber bg-chocolate-ground hover:bg-white cursor-pointer transition-all hover:shadow-liquid group">
+              <div class="w-9 h-9 rounded-lg bg-teal-100 text-teal-800 flex items-center justify-center text-lg mb-2.5">
+                💼
+              </div>
+              <h4 class="font-bold text-xs text-chocolate-cocoa group-hover:text-chocolate-amber">Service Website</h4>
+              <p class="text-[11px] text-chocolate-muted mt-1 leading-normal">Calendar sync, deposit payments, service packages, and testimonials.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION B: BUILD ANYTHING -->
+        <div id="secAnythingGroup">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+            <h3 class="text-xs font-bold text-chocolate-cocoa uppercase tracking-wider">Build Anything</h3>
+            <span class="text-[11px] text-chocolate-muted">(Unbounded Digital Experience)</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            <!-- Anything Card 1 -->
+            <div onclick="selectCreationTemplate(&#39;Custom Website&#39;, &#39;Blank canvas interactive web presence with custom layout&#39;, &#39;anything&#39;)" class="p-3.5 rounded-xl border border-chocolate-border hover:border-chocolate-amber bg-chocolate-ground hover:bg-white cursor-pointer transition-all hover:shadow-liquid group">
+              <div class="w-9 h-9 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-lg mb-2.5">
+                🌐
+              </div>
+              <h4 class="font-bold text-xs text-chocolate-cocoa group-hover:text-chocolate-amber">Custom Website</h4>
+              <p class="text-[11px] text-chocolate-muted mt-1 leading-normal">Unconstrained layout, custom animations, multi-page flows.</p>
+            </div>
+
+            <!-- Anything Card 2 -->
+            <div onclick="selectCreationTemplate(&#39;Web Application&#39;, &#39;Interactive SaaS tool with state management and forms&#39;, &#39;anything&#39;)" class="p-3.5 rounded-xl border border-chocolate-border hover:border-chocolate-amber bg-chocolate-ground hover:bg-white cursor-pointer transition-all hover:shadow-liquid group">
+              <div class="w-9 h-9 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-lg mb-2.5">
+                ⚡
+              </div>
+              <h4 class="font-bold text-xs text-chocolate-cocoa group-hover:text-chocolate-amber">Web App</h4>
+              <p class="text-[11px] text-chocolate-muted mt-1 leading-normal">Frontend state, mock database, dynamic calculators, API integrations.</p>
+            </div>
+
+            <!-- Anything Card 3 -->
+            <div onclick="selectCreationTemplate(&#39;Admin Dashboard&#39;, &#39;Analytics charts, metrics counters, and data tables&#39;, &#39;anything&#39;)" class="p-3.5 rounded-xl border border-chocolate-border hover:border-chocolate-amber bg-chocolate-ground hover:bg-white cursor-pointer transition-all hover:shadow-liquid group">
+              <div class="w-9 h-9 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-lg mb-2.5">
+                📊
+              </div>
+              <h4 class="font-bold text-xs text-chocolate-cocoa group-hover:text-chocolate-amber">Dashboard</h4>
+              <p class="text-[11px] text-chocolate-muted mt-1 leading-normal">Filterable tables, revenue metrics, user permissions, export tools.</p>
+            </div>
+
+            <!-- Anything Card 4 -->
+            <div onclick="selectCreationTemplate(&#39;Custom Productivity Tool&#39;, &#39;Internal utility, workflow automation, or bespoke calculator&#39;, &#39;anything&#39;)" class="p-3.5 rounded-xl border border-chocolate-border hover:border-chocolate-amber bg-chocolate-ground hover:bg-white cursor-pointer transition-all hover:shadow-liquid group">
+              <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center text-lg mb-2.5">
+                🛠️
+              </div>
+              <h4 class="font-bold text-xs text-chocolate-cocoa group-hover:text-chocolate-amber">Custom Tool</h4>
+              <p class="text-[11px] text-chocolate-muted mt-1 leading-normal">Data converters, prompt generators, barcode scanners, and scrapers.</p>
+            </div>
+
+            <!-- Anything Card 5 -->
+            <div onclick="selectCreationTemplate(&#39;2D Game Experience&#39;, &#39;Canvas-based arcade, puzzle, or physics prototype&#39;, &#39;anything&#39;)" class="p-3.5 rounded-xl border border-chocolate-border hover:border-chocolate-amber bg-chocolate-ground hover:bg-white cursor-pointer transition-all hover:shadow-liquid group">
+              <div class="w-9 h-9 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center text-lg mb-2.5">
+                🕹️
+              </div>
+              <h4 class="font-bold text-xs text-chocolate-cocoa group-hover:text-chocolate-amber">2D Game</h4>
+              <p class="text-[11px] text-chocolate-muted mt-1 leading-normal">HTML5 Canvas game loop, sprite controllers, scoreboards, and audio.</p>
+            </div>
+
+            <!-- Anything Card 6 -->
+            <div onclick="selectCreationTemplate(&#39;3D Game Prototype&#39;, &#39;Three.js / WebGL interactive scene and camera orbit&#39;, &#39;anything&#39;)" class="p-3.5 rounded-xl border border-chocolate-border hover:border-chocolate-amber bg-chocolate-ground hover:bg-white cursor-pointer transition-all hover:shadow-liquid group">
+              <div class="w-9 h-9 rounded-lg bg-cyan-100 text-cyan-800 flex items-center justify-center text-lg mb-2.5">
+                🧊
+              </div>
+              <h4 class="font-bold text-xs text-chocolate-cocoa group-hover:text-chocolate-amber">3D Game</h4>
+              <p class="text-[11px] text-chocolate-muted mt-1 leading-normal">WebGL 3D environment, lighting controls, camera orbits, physics.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-4 border-t border-chocolate-border bg-chocolate-ground flex items-center justify-between">
+        <span class="text-xs text-chocolate-muted">Selected template will instantly generate in your live workspace.</span>
+        <button onclick="closeNewProjectModal()" class="px-4 py-2 rounded-lg border border-chocolate-border bg-white text-xs font-semibold text-chocolate-cocoa hover:bg-chocolate-cream transition-colors">
+          Cancel
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODAL: SHARE PROJECT SHEET (PERMISSIONS, INVITES, COPY LINK) -->
+  <div id="shareModal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-chocolate-surface border border-chocolate-border rounded-2xl shadow-liquid-lg w-full max-w-md overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200">
+      <div class="p-4 border-b border-chocolate-border flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-lg bg-chocolate-cream border border-chocolate-border flex items-center justify-center text-chocolate-amber">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-xs text-chocolate-cocoa">Share Project</h3>
+            <p class="text-[10px] text-chocolate-muted">Collaborate with your team or client</p>
+          </div>
+        </div>
+        <button onclick="closeShareModal()" class="w-7 h-7 rounded-lg hover:bg-chocolate-cream flex items-center justify-center text-chocolate-muted hover:text-chocolate-cocoa">×</button>
+      </div>
+
+      <div class="p-4 space-y-4">
+        <!-- Add People Input -->
+        <div>
+          <label class="block text-[11px] font-semibold text-chocolate-cocoa mb-1.5">Invite via Email</label>
+          <div class="flex gap-2">
+            <input type="email" id="inviteEmailInput" placeholder="colleague@company.com" class="flex-1 px-3 py-1.5 rounded-lg border border-chocolate-border bg-chocolate-ground text-xs text-chocolate-cocoa placeholder-chocolate-muted focus:outline-none focus:border-chocolate-amber">
+            <select id="inviteRoleSelect" class="px-2 py-1.5 rounded-lg border border-chocolate-border bg-chocolate-ground text-xs text-chocolate-cocoa focus:outline-none focus:border-chocolate-amber">
+              <option value="edit">Can edit</option>
+              <option value="view">Can view</option>
+              <option value="admin">Admin</option>
+            </select>
+            <button onclick="sendDemoInvite()" class="px-3 py-1.5 rounded-lg bg-chocolate-cocoa hover:bg-chocolate-amber text-white text-xs font-semibold shadow-xs">
+              Invite
+            </button>
+          </div>
+          <p id="inviteSentNotice" class="hidden text-[11px] text-emerald-600 mt-1 font-medium">✓ Demo invite sent! (Mocked frontend state)</p>
+        </div>
+
+        <!-- Project Access List -->
+        <div>
+          <label class="block text-[11px] font-semibold text-chocolate-cocoa mb-1.5">Project Access</label>
+          <div class="border border-chocolate-border rounded-xl divide-y divide-chocolate-border bg-chocolate-ground">
+            <div class="p-2.5 flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded-full bg-chocolate-amber text-white flex items-center justify-center text-[10px] font-bold">AK</div>
+                <div>
+                  <div class="font-medium text-chocolate-cocoa">Arthur (You)</div>
+                  <div class="text-[10px] text-chocolate-muted">arthur@dukaanai.dev</div>
+                </div>
+              </div>
+              <span class="text-[10px] font-semibold text-chocolate-muted uppercase">Owner</span>
+            </div>
+            <div class="p-2.5 flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] font-bold">ST</div>
+                <div>
+                  <div class="font-medium text-chocolate-cocoa">Sarah T. (Designer)</div>
+                  <div class="text-[10px] text-chocolate-muted">sarah@studio.com</div>
+                </div>
+              </div>
+              <span class="text-[10px] font-medium text-chocolate-amber">Can edit</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Copy Invite Link -->
+        <div class="pt-2 border-t border-chocolate-border">
+          <label class="block text-[11px] font-semibold text-chocolate-cocoa mb-1.5">Shareable Link</label>
+          <div class="flex items-center gap-2 bg-chocolate-cream p-1.5 rounded-lg border border-chocolate-border">
+            <input type="text" readonly value="https://dukaan.ai/project/artisan-cocoa-298a?invite=live" class="flex-1 bg-transparent text-[11px] text-chocolate-muted font-mono truncate focus:outline-none">
+            <button onclick="copyShareLink(this)" class="px-2.5 py-1 rounded bg-white text-chocolate-cocoa border border-chocolate-border text-[11px] font-semibold hover:bg-chocolate-ground shadow-xs">
+              Copy Link
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PUBLISH CONTROL SHEET -->
+  <div id="publishModal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-chocolate-surface border border-chocolate-border rounded-2xl shadow-liquid-lg w-full max-w-md overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200">
+      <div class="p-4 border-b border-chocolate-border flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-xs text-chocolate-cocoa">Publish to Production</h3>
+            <p class="text-[10px] text-chocolate-muted">Deploy your website to Dukaan Global CDN</p>
+          </div>
+        </div>
+        <button onclick="closePublishModal()" class="w-7 h-7 rounded-lg hover:bg-chocolate-cream flex items-center justify-center text-chocolate-muted hover:text-chocolate-cocoa">×</button>
+      </div>
+
+      <div class="p-4 space-y-4">
+        <!-- Live Domain Target -->
+        <div class="bg-chocolate-ground border border-chocolate-border rounded-xl p-3">
+          <div class="text-[10px] text-chocolate-muted uppercase font-semibold">Production URL</div>
+          <div class="font-mono text-xs text-chocolate-cocoa font-bold mt-1 flex items-center justify-between">
+            <span>https://artisancocoa.dukaan.store</span>
+            <span class="text-[10px] text-emerald-600 font-sans font-semibold bg-emerald-100 px-1.5 py-0.5 rounded">SSL Active</span>
+          </div>
+          <div class="text-[11px] text-chocolate-muted mt-2">
+            Custom domain (e.g. <code>artisancocoa.com</code>) can be connected in Business Settings.
+          </div>
+        </div>
+
+        <!-- Release Notes input -->
+        <div>
+          <label class="block text-[11px] font-semibold text-chocolate-cocoa mb-1">Release Note / Version Tag</label>
+          <input type="text" id="releaseNoteInput" value="v2.4 - Added Single-Origin Tasting Flight section" class="w-full px-3 py-1.5 rounded-lg border border-chocolate-border bg-chocolate-ground text-xs text-chocolate-cocoa focus:outline-none focus:border-chocolate-amber">
+        </div>
+
+        <!-- Publish Progress / Status -->
+        <div id="publishStatusContainer" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+          <div class="flex items-center gap-2 text-xs font-bold text-emerald-700">
+            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <span>Live Deployment Successful!</span>
+          </div>
+          <p class="text-[11px] text-emerald-800 mt-1">
+            Site updated across 28 global edge nodes. Demo deployment simulated.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 pt-2">
+          <button onclick="closePublishModal()" class="flex-1 py-2 rounded-lg border border-chocolate-border text-xs font-semibold text-chocolate-cocoa hover:bg-chocolate-cream transition-colors">
+            Cancel
+          </button>
+          <button id="triggerPublishBtn" onclick="runSimulatedPublish()" class="flex-1 py-2 rounded-lg bg-gradient-to-r from-chocolate-amber to-chocolate-caramel hover:from-chocolate-amberHover hover:to-chocolate-amber text-white text-xs font-semibold shadow-glass-button transition-all flex items-center justify-center gap-1.5">
+            <span>Publish Now</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VERSION HISTORY SLIDE-OVER DRAWER -->
+  <div id="versionDrawer" class="hidden fixed inset-y-0 right-0 z-50 w-80 bg-chocolate-surface border-l border-chocolate-border shadow-liquid-lg flex flex-col animate-in slide-in-from-right duration-200">
+    <div class="p-4 border-b border-chocolate-border flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <svg class="w-4 h-4 text-chocolate-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        <h3 class="font-bold text-xs text-chocolate-cocoa">Version History</h3>
+      </div>
+      <button onclick="toggleVersionDrawer()" class="text-chocolate-muted hover:text-chocolate-cocoa">×</button>
+    </div>
+    <div class="flex-1 overflow-y-auto p-4 space-y-3 custom-scrollbar text-xs">
+      <div class="p-3 rounded-xl bg-chocolate-cream border border-chocolate-border">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-chocolate-cocoa">v2.4 (Current)</span>
+          <span class="text-[10px] text-chocolate-muted">Just now</span>
+        </div>
+        <p class="text-[11px] text-chocolate-cocoaLight mt-1">Single-origin tasting flight cards &amp; warm cocoa button styling</p>
+      </div>
+      <div class="p-3 rounded-xl bg-chocolate-ground border border-chocolate-border hover:bg-chocolate-cream cursor-pointer">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-chocolate-cocoa">v2.3</span>
+          <span class="text-[10px] text-chocolate-muted">2 hours ago</span>
+        </div>
+        <p class="text-[11px] text-chocolate-muted mt-1">Initial store catalog setup with Madagascar and Tahitian vanilla</p>
+        <button onclick="alert(&#39;Demo: Rollback to v2.3 simulated.&#39;)" class="mt-2 text-[10px] font-semibold text-chocolate-amber hover:underline">Restore this version</button>
+      </div>
+      <div class="p-3 rounded-xl bg-chocolate-ground border border-chocolate-border hover:bg-chocolate-cream cursor-pointer">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-chocolate-cocoa">v2.0</span>
+          <span class="text-[10px] text-chocolate-muted">Yesterday</span>
+        </div>
+        <p class="text-[11px] text-chocolate-muted mt-1">Project generated from Artisan Roastery sketch wireframe</p>
+        <button onclick="alert(&#39;Demo: Rollback to v2.0 simulated.&#39;)" class="mt-2 text-[10px] font-semibold text-chocolate-amber hover:underline">Restore this version</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT: WORKSPACE CONTROLLER -->
+  <script>
+    // State
+    let currentMode = 'plan';
+    let currentBreakpoint = 'desktop';
+    let cartItemsCount = 2;
+
+    // Project Dropdown Toggle
+    document.getElementById('projectDropdownBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const menu = document.getElementById('projectDropdownMenu');
+      menu.classList.toggle('hidden');
+    });
+
+    document.addEventListener('click', () => {
+      document.getElementById('projectDropdownMenu').classList.add('hidden');
+    });
+
+    function switchProject(name, type, cat) {
+      document.getElementById('currentProjectTitle').innerText = name;
+      alert(`Switched project to: ${name} (${type})`);
+    }
+
+    // Tab Switcher (Preview vs Code vs 3D)
+    function setWorkspaceTab(tab) {
+      const previewContainer = document.getElementById('previewContainer');
+      const previewToolbar = document.getElementById('previewToolbar');
+      const codeContainer = document.getElementById('codeWorkspaceContainer');
+      
+      const tabPreview = document.getElementById('viewPreviewTab');
+      const tabCode = document.getElementById('viewCodeTab');
+
+      if (tab === 'preview') {
+        previewContainer.classList.remove('hidden');
+        previewToolbar.classList.remove('hidden');
+        codeContainer.classList.add('hidden');
+        tabPreview.className = "flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-white text-chocolate-cocoa shadow-glass-pill";
+        tabCode.className = "flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-all text-chocolate-muted hover:text-chocolate-cocoa";
+      } else if (tab === 'code') {
+        previewContainer.classList.add('hidden');
+        previewToolbar.classList.add('hidden');
+        codeContainer.classList.remove('hidden');
+        tabCode.className = "flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-white text-chocolate-cocoa shadow-glass-pill";
+        tabPreview.className = "flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-all text-chocolate-muted hover:text-chocolate-cocoa";
+      }
+    }
+
+    // Responsive Breakpoint Switcher
+    function setPreviewBreakpoint(bp) {
+      currentBreakpoint = bp;
+      const frame = document.getElementById('previewFrameWrapper');
+      const btnD = document.getElementById('bpDesktop');
+      const btnT = document.getElementById('bpTablet');
+      const btnM = document.getElementById('bpMobile');
+
+      [btnD, btnT, btnM].forEach(b => {
+        b.className = "p-1 rounded text-chocolate-muted hover:text-chocolate-cocoa";
+      });
+
+      if (bp === 'desktop') {
+        frame.style.maxWidth = '100%';
+        btnD.className = "p-1 rounded bg-white text-chocolate-cocoa shadow-xs";
+      } else if (bp === 'tablet') {
+        frame.style.maxWidth = '768px';
+        btnT.className = "p-1 rounded bg-white text-chocolate-cocoa shadow-xs";
+      } else if (bp === 'mobile') {
+        frame.style.maxWidth = '390px';
+        btnM.className = "p-1 rounded bg-white text-chocolate-cocoa shadow-xs";
+      }
+    }
+
+    // Prompt Sending Simulation
+    function handleSendPrompt() {
+      const promptInput = document.getElementById('promptInput');
+      const query = promptInput.value.trim();
+      if (!query) return;
+
+      const stream = document.getElementById('chatMessageStream');
+
+      // 1. Append User Message
+      const userBubble = document.createElement('div');
+      userBubble.className = "flex gap-2.5 items-start justify-end";
+      userBubble.innerHTML = `
+        <div class="bg-chocolate-amber text-white p-3 rounded-2xl rounded-tr-none max-w-[85%] shadow-sm">
+          <p>${escapeHtml(query)}</p>
+        </div>
+        <div class="w-6 h-6 rounded-full bg-chocolate-cocoa text-white text-[10px] flex items-center justify-center font-bold shrink-0 mt-1">
+          AK
+        </div>
+      `;
+      stream.appendChild(userBubble);
+      promptInput.value = '';
+      stream.scrollTop = stream.scrollHeight;
+
+      // 2. Simulate AI Processing & Response
+      setTimeout(() => {
+        const aiBubble = document.createElement('div');
+        aiBubble.className = "flex gap-2.5 items-start";
+        aiBubble.innerHTML = `
+          <div class="w-6 h-6 rounded-lg bg-chocolate-cream border border-chocolate-border flex items-center justify-center text-chocolate-amber text-xs font-bold shrink-0 mt-1 shadow-sm">
+            D
+          </div>
+          <div class="space-y-2 max-w-[88%]">
+            <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-chocolate-cream border border-chocolate-border text-[10px] text-chocolate-muted">
+              <span>Thought for 1.8s • Updated live preview</span>
+            </div>
+            <div class="bg-chocolate-surface border border-chocolate-border rounded-xl p-3.5 space-y-2 shadow-liquid">
+              <p class="text-chocolate-cocoa leading-relaxed">
+                Applied changes to <strong>${escapeHtml(query.slice(0, 30))}...</strong> in your project. Layout and styling remain aligned with the White Chocolate design system.
+              </p>
+            </div>
+          </div>
+        `;
+        stream.appendChild(aiBubble);
+        stream.scrollTop = stream.scrollHeight;
+      }, 900);
+    }
+
+    // Enter key sends prompt (unless Shift pressed)
+    document.getElementById('promptInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        handleSendPrompt();
+      }
+    });
+
+    // Voice dictation toggle
+    function toggleVoiceInput() {
+      const btn = document.getElementById('voiceBtn');
+      btn.classList.toggle('text-red-500');
+      btn.classList.toggle('animate-pulse');
+      if (btn.classList.contains('text-red-500')) {
+        document.getElementById('promptInput').placeholder = "Listening... speak now (e.g. 'Add product pricing slider')...";
+      } else {
+        document.getElementById('promptInput').placeholder = "Ask DukaanAI to change design, add products, generate pages...";
+      }
+    }
+
+    // Generation Mode toggle (Plan / Fast)
+    function toggleGenerationMode(mode) {
+      currentMode = mode;
+      const planBtn = document.getElementById('modePlanBtn');
+      const fastBtn = document.getElementById('modeFastBtn');
+      if (mode === 'plan') {
+        planBtn.className = "px-2 py-0.5 rounded text-[10px] font-semibold bg-white text-chocolate-cocoa shadow-xs";
+        fastBtn.className = "px-2 py-0.5 rounded text-[10px] font-semibold text-chocolate-muted hover:text-chocolate-cocoa";
+      } else {
+        fastBtn.className = "px-2 py-0.5 rounded text-[10px] font-semibold bg-white text-chocolate-cocoa shadow-xs";
+        planBtn.className = "px-2 py-0.5 rounded text-[10px] font-semibold text-chocolate-muted hover:text-chocolate-cocoa";
+      }
+    }
+
+    // File Attachment handlers
+    function simulateAddAttachment() {
+      const container = document.getElementById('attachedFilesContainer');
+      container.classList.remove('hidden');
+      document.getElementById('attachedFileName').innerText = "sketch_dukaan_ui.png";
+    }
+
+    function handleFileUpload(e) {
+      if (e.target.files && e.target.files[0]) {
+        const file = e.target.files[0];
+        const container = document.getElementById('attachedFilesContainer');
+        container.classList.remove('hidden');
+        document.getElementById('attachedFileName').innerText = file.name;
+      }
+    }
+
+    function removeAttachment() {
+      document.getElementById('attachedFilesContainer').classList.add('hidden');
+    }
+
+    function clearChatHistory() {
+      const stream = document.getElementById('chatMessageStream');
+      stream.innerHTML = `
+        <div class="bg-chocolate-cream/60 border border-chocolate-border rounded-xl p-3.5 space-y-2">
+          <div class="flex items-center gap-2 text-chocolate-amber font-semibold text-[11px]">
+            Ready for your next request
+          </div>
+          <p class="text-chocolate-cocoa leading-relaxed">
+            History cleared. What would you like to build or modify next?
+          </p>
+        </div>
+      `;
+    }
+
+    // Modals
+    function openNewProjectModal() {
+      document.getElementById('newProjectModal').classList.remove('hidden');
+    }
+    function closeNewProjectModal() {
+      document.getElementById('newProjectModal').classList.add('hidden');
+    }
+
+    function filterCreationCat(cat) {
+      const secB = document.getElementById('secBusinessGroup');
+      const secA = document.getElementById('secAnythingGroup');
+      const bAll = document.getElementById('catFilterAll');
+      const bBus = document.getElementById('catFilterBusiness');
+      const bAny = document.getElementById('catFilterAnything');
+
+      [bAll, bBus, bAny].forEach(b => b.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-chocolate-muted hover:text-chocolate-cocoa");
+
+      if (cat === 'all') {
+        secB.classList.remove('hidden');
+        secA.classList.remove('hidden');
+        bAll.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-chocolate-border text-chocolate-cocoa shadow-xs";
+      } else if (cat === 'business') {
+        secB.classList.remove('hidden');
+        secA.classList.add('hidden');
+        bBus.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-chocolate-border text-chocolate-cocoa shadow-xs";
+      } else if (cat === 'anything') {
+        secB.classList.add('hidden');
+        secA.classList.remove('hidden');
+        bAny.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-chocolate-border text-chocolate-cocoa shadow-xs";
+      }
+    }
+
+    function selectCreationTemplate(name, desc, track) {
+      closeNewProjectModal();
+      document.getElementById('currentProjectTitle').innerText = name;
+      alert(`Created and loaded project: ${name} (${track === 'business' ? 'Business Builder' : 'Build Anything'})\n\n${desc}`);
+    }
+
+    // Share Modal
+    function openShareModal() {
+      document.getElementById('shareModal').classList.remove('hidden');
+      document.getElementById('inviteSentNotice').classList.add('hidden');
+    }
+    function closeShareModal() {
+      document.getElementById('shareModal').classList.add('hidden');
+    }
+    function sendDemoInvite() {
+      const email = document.getElementById('inviteEmailInput').value;
+      if (!email) return;
+      document.getElementById('inviteSentNotice').classList.remove('hidden');
+      document.getElementById('inviteEmailInput').value = '';
+    }
+    function copyShareLink(btn) {
+      btn.innerText = "Copied!";
+      setTimeout(() => btn.innerText = "Copy Link", 1500);
+    }
+
+    // Publish Modal
+    function openPublishModal() {
+      document.getElementById('publishModal').classList.remove('hidden');
+      document.getElementById('publishStatusContainer').classList.add('hidden');
+      document.getElementById('triggerPublishBtn').innerText = "Publish Now";
+    }
+    function closePublishModal() {
+      document.getElementById('publishModal').classList.add('hidden');
+    }
+    function runSimulatedPublish() {
+      const btn = document.getElementById('triggerPublishBtn');
+      btn.innerHTML = `<span class="animate-spin inline-block mr-1">↻</span> Deploying...`;
+      setTimeout(() => {
+        document.getElementById('publishStatusContainer').classList.remove('hidden');
+        btn.innerText = "Published ✓";
+      }, 1200);
+    }
+
+    // Version Drawer
+    function toggleVersionDrawer() {
+      document.getElementById('versionDrawer').classList.toggle('hidden');
+    }
+
+    // Store cart simulation
+    function addToCart(title, price) {
+      cartItemsCount++;
+      document.getElementById('cartCountBadge').innerText = cartItemsCount;
+      alert(`Added "${title}" ($${price.toFixed(2)}) to your demo cart!`);
+    }
+    function toggleStoreCart() {
+      alert(`Demo Cart has ${cartItemsCount} items ready for checkout.`);
+    }
+    function simulateOrderCheckout() {
+      alert(`Checkout flow initiated for Dukaan Store.`);
+    }
+    function reloadPreview() {
+      const frame = document.getElementById('previewFrameWrapper');
+      frame.classList.add('opacity-40');
+      setTimeout(() => frame.classList.remove('opacity-40'), 300);
+    }
+    function copyPreviewUrl() {
+      alert('Preview URL copied to clipboard!');
+    }
+    function selectCodeFile(name) {
+      document.getElementById('currentCodeTabName').innerText = name;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+  </script>
+
+
+</body></html>

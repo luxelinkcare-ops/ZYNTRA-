@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DukaanAI — Business Management Suite</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            chocolate: {
+              ground: '#FBF9F5',
+              surface: '#FFFFFF',
+              cream: '#F6EFEB',
+              creamDark: '#EFE6DE',
+              border: '#E8DED4',
+              borderStrong: '#D6C7B8',
+              cocoa: '#2B2118',
+              cocoaLight: '#48382B',
+              muted: '#7A6B5D',
+              amber: '#C27835',
+              amberHover: '#AA6528',
+              caramel: '#E29752',
+              caramelLight: '#FDF4EB'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif']
+          },
+          boxShadow: {
+            'liquid': '0 8px 30px rgba(43, 33, 24, 0.08)',
+            'glass-button': '0 4px 14px rgba(194, 120, 53, 0.28)'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #E8DED4; border-radius: 9999px; }
+  </style>
+</head>
+<body class="h-full bg-chocolate-ground text-chocolate-cocoa font-sans antialiased overflow-hidden flex flex-col">
+
+  <!-- TOP HEADER -->
+  <header class="h-14 border-b border-chocolate-border bg-chocolate-surface/90 backdrop-blur-md px-6 flex items-center justify-between z-30 shrink-0">
+    <div class="flex items-center gap-4">
+      <a href="../home/HomeScreen.html" title="Back to DukaanAI Home" class="w-8 h-8 rounded-lg flex items-center justify-center text-chocolate-muted hover:text-chocolate-cocoa hover:bg-chocolate-cream transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      </a>
+      <a href="../home/HomeScreen.html" class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-chocolate-amber to-chocolate-caramel flex items-center justify-center text-white font-bold text-sm shadow-glass-button">
+          D
+        </div>
+        <span class="font-bold text-base tracking-tight text-chocolate-cocoa">Drewof</span>
+        <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-chocolate-caramelLight text-chocolate-amber border border-chocolate-border ml-2">Business Suite</span>
+      </a>
+    </div>
+
+    <!-- Right Header Actions -->
+    <div class="flex items-center gap-3">
+      <!-- Go to Creation Workspace -->
+      <a href="../workspace-ide/CreationWorkspace.html" class="px-3.5 py-1.5 rounded-xl bg-chocolate-cocoa hover:bg-chocolate-amber text-white text-xs font-semibold shadow-xs flex items-center gap-1.5 transition-colors">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+        <span>Open Creation Workspace</span>
+      </a>
+      <div class="w-8 h-8 rounded-full border border-chocolate-border bg-chocolate-cream flex items-center justify-center text-xs font-bold text-chocolate-cocoa">
+        AK
+      </div>
+    </div>
+  </header>
+
+  <!-- SUITE BODY WITH SIDEBAR NAVIGATION -->
+  <div class="flex-1 flex overflow-hidden">
+    
+    <!-- LEFT NAVIGATION SIDEBAR -->
+    <aside class="w-60 border-r border-chocolate-border bg-chocolate-surface flex flex-col p-3 space-y-1 shrink-0">
+      <div class="px-3 py-2 text-[10px] font-bold text-chocolate-muted uppercase tracking-wider">
+        Store Operations
+      </div>
+
+      <button id="navBtnOverview" onclick="switchSuiteView('overview')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold bg-chocolate-cream text-chocolate-cocoa">
+        <svg class="w-4 h-4 text-chocolate-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+        <span>Store Overview</span>
+      </button>
+
+      <button id="navBtnProducts" onclick="switchSuiteView('products')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-chocolate-muted hover:text-chocolate-cocoa hover:bg-chocolate-cream">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+        <span>Products & Inventory</span>
+      </button>
+
+      <button id="navBtnInquiries" onclick="switchSuiteView('inquiries')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-chocolate-muted hover:text-chocolate-cocoa hover:bg-chocolate-cream">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+        <span>Inquiries Inbox</span>
+        <span class="ml-auto text-[10px] font-bold bg-chocolate-amber text-white px-1.5 py-0.2 rounded-full">3</span>
+      </button>
+
+      <button id="navBtnPromotions" onclick="switchSuiteView('promotions')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-chocolate-muted hover:text-chocolate-cocoa hover:bg-chocolate-cream">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path></svg>
+        <span>Promotion Studio</span>
+      </button>
+
+      <div class="pt-4 px-3 text-[10px] font-bold text-chocolate-muted uppercase tracking-wider">
+        Configuration
+      </div>
+
+      <button id="navBtnProfile" onclick="switchSuiteView('profile')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-chocolate-muted hover:text-chocolate-cocoa hover:bg-chocolate-cream">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+        <span>Business Profile</span>
+      </button>
+
+      <button id="navBtnSettings" onclick="switchSuiteView('settings')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-chocolate-muted hover:text-chocolate-cocoa hover:bg-chocolate-cream">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path></svg>
+        <span>Business Settings</span>
+      </button>
+
+      <!-- Demo Environment Badge -->
+      <div class="mt-auto p-3 rounded-xl bg-chocolate-ground border border-chocolate-border text-[11px] text-chocolate-muted">
+        <div class="flex items-center gap-1.5 font-bold text-chocolate-cocoa">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          Demo Data Active
+        </div>
+        <div class="text-[10px] mt-0.5">Connected to DukaanAI local sandbox. Ready for production backend.</div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT VIEW AREA -->
+    <main class="flex-1 overflow-y-auto p-6 custom-scrollbar">
+
+      <!-- VIEW 1: STORE OVERVIEW (DEFAULT) -->
+      <section id="viewOverview" class="space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-xl font-bold text-chocolate-cocoa">Store Overview</h1>
+            <p class="text-xs text-chocolate-muted mt-0.5">Real-time performance metrics for Artisan Cocoa Roastery & Cafe</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-chocolate-muted">Last updated: Today, 07:30 AM</span>
+          </div>
+        </div>
+
+        <!-- Metric KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-2xl bg-white border border-chocolate-border shadow-xs">
+            <div class="text-xs font-semibold text-chocolate-muted">Monthly Revenue</div>
+            <div class="text-2xl font-bold text-chocolate-cocoa mt-1">$28,450.00</div>
+            <div class="text-[11px] text-emerald-600 font-medium mt-1">↑ +14.8% from last month</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-chocolate-border shadow-xs">
+            <div class="text-xs font-semibold text-chocolate-muted">Total Orders</div>
+            <div class="text-2xl font-bold text-chocolate-cocoa mt-1">1,482</div>
+            <div class="text-[11px] text-emerald-600 font-medium mt-1">↑ +8.2% conversion rate</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-chocolate-border shadow-xs">
+            <div class="text-xs font-semibold text-chocolate-muted">Active Inquiries</div>
+            <div class="text-2xl font-bold text-chocolate-cocoa mt-1">3 Unread</div>
+            <div class="text-[11px] text-chocolate-amber font-medium mt-1">Avg response time: 8m</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-chocolate-border shadow-xs">
+            <div class="text-xs font-semibold text-chocolate-muted">Store Conversion</div>
+            <div class="text-2xl font-bold text-chocolate-cocoa mt-1">4.32%</div>
+            <div class="text-[11px] text-emerald-600 font-medium mt-1">High intent organic traffic</div>
+          </div>
+        </div>
+
+        <!-- Recent Orders & Store Actions -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 bg-white rounded-2xl border border-chocolate-border p-5 shadow-xs">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-bold text-sm text-chocolate-cocoa">Recent Store Transactions</h3>
+              <button onclick="switchSuiteView('products')" class="text-xs text-chocolate-amber font-semibold hover:underline">Manage Catalog</button>
+            </div>
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="border-b border-chocolate-border text-chocolate-muted text-[11px]">
+                  <th class="pb-2 font-medium">Order ID</th>
+                  <th class="pb-2 font-medium">Customer</th>
+                  <th class="pb-2 font-medium">Items</th>
+                  <th class="pb-2 font-medium">Total</th>
+                  <th class="pb-2 font-medium">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-chocolate-border">
+                <tr>
+                  <td class="py-2.5 font-mono text-chocolate-cocoa">#DKN-9402</td>
+                  <td class="py-2.5 font-medium">Elena Rostova</td>
+                  <td class="py-2.5 text-chocolate-muted">Single-Origin Tasting Flight × 1</td>
+                  <td class="py-2.5 font-bold">$38.00</td>
+                  <td class="py-2.5"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">Shipped</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 font-mono text-chocolate-cocoa">#DKN-9401</td>
+                  <td class="py-2.5 font-medium">Marcus Vance</td>
+                  <td class="py-2.5 text-chocolate-muted">Tahitian Vanilla Velvet Bar × 3</td>
+                  <td class="py-2.5 font-bold">$36.00</td>
+                  <td class="py-2.5"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-semibold">Processing</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 font-mono text-chocolate-cocoa">#DKN-9400</td>
+                  <td class="py-2.5 font-medium">Clara Dubois</td>
+                  <td class="py-2.5 text-chocolate-muted">Sambirano Wild Red Fruit 72% × 2</td>
+                  <td class="py-2.5 font-bold">$29.00</td>
+                  <td class="py-2.5"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">Shipped</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Quick Action panel -->
+          <div class="bg-chocolate-cream/70 rounded-2xl border border-chocolate-border p-5 flex flex-col justify-between">
+            <div>
+              <h3 class="font-bold text-sm text-chocolate-cocoa">Website & Live Store</h3>
+              <p class="text-xs text-chocolate-muted mt-1">Your website is running on the latest DukaanAI theme release.</p>
+              <div class="mt-4 p-3 rounded-xl bg-white border border-chocolate-border">
+                <div class="text-[10px] uppercase font-semibold text-chocolate-muted">Live Domain</div>
+                <div class="text-xs font-mono font-bold text-chocolate-cocoa truncate mt-0.5">https://artisancocoa.dukaan.store</div>
+              </div>
+            </div>
+            <div class="pt-4 flex flex-col gap-2">
+              <a href="../workspace-ide/CreationWorkspace.html" class="w-full py-2.5 rounded-xl bg-chocolate-cocoa text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs hover:bg-chocolate-amber transition-colors">
+                Edit Website in Workspace
+              </a>
+              <button onclick="alert('Viewing live storefront in new tab!')" class="w-full py-2 rounded-xl bg-white border border-chocolate-border text-xs font-semibold text-chocolate-cocoa hover:bg-chocolate-cream transition-colors">
+                Open Live Store
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: PRODUCT MANAGEMENT & PRODUCT EDITOR -->
+      <section id="viewProducts" class="hidden space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-xl font-bold text-chocolate-cocoa">Product Management</h1>
+            <p class="text-xs text-chocolate-muted mt-0.5">Manage inventory, variants, categories, and pricing</p>
+          </div>
+          <button onclick="openProductEditorModal()" class="px-4 py-2 rounded-xl bg-chocolate-amber text-white text-xs font-semibold shadow-glass-button hover:bg-chocolate-amberHover transition-colors flex items-center gap-1.5">
+            <span>+ Add New Product</span>
+          </button>
+        </div>
+
+        <!-- Product Table -->
+        <div class="bg-white rounded-2xl border border-chocolate-border overflow-hidden shadow-xs">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-chocolate-ground border-b border-chocolate-border text-chocolate-muted text-[11px]">
+              <tr>
+                <th class="p-3 font-semibold">Product</th>
+                <th class="p-3 font-semibold">Category</th>
+                <th class="p-3 font-semibold">Price</th>
+                <th class="p-3 font-semibold">Inventory</th>
+                <th class="p-3 font-semibold">Status</th>
+                <th class="p-3 font-semibold text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-chocolate-border">
+              <tr class="hover:bg-chocolate-cream/40 transition-colors">
+                <td class="p-3">
+                  <div class="flex items-center gap-3">
+                    <span class="text-2xl">🍫</span>
+                    <div>
+                      <div class="font-bold text-chocolate-cocoa">Sambirano Wild Red Fruit 72%</div>
+                      <div class="text-[10px] text-chocolate-muted">SKU: CHOC-MAD-01</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="p-3 font-medium text-chocolate-cocoa">Single Origin Bars</td>
+                <td class="p-3 font-bold text-chocolate-cocoa">$14.50</td>
+                <td class="p-3">124 in stock</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">Active</span></td>
+                <td class="p-3 text-right">
+                  <button onclick="editProductDemo('Sambirano Wild Red Fruit 72%', 14.50, 'Single Origin Bars')" class="text-chocolate-amber font-semibold hover:underline">Edit</button>
+                </td>
+              </tr>
+              <tr class="hover:bg-chocolate-cream/40 transition-colors">
+                <td class="p-3">
+                  <div class="flex items-center gap-3">
+                    <span class="text-2xl">☕</span>
+                    <div>
+                      <div class="font-bold text-chocolate-cocoa">Single-Origin Tasting Flight</div>
+                      <div class="text-[10px] text-chocolate-muted">SKU: CHOC-BOX-04</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="p-3 font-medium text-chocolate-cocoa">Gift Sets & Flights</td>
+                <td class="p-3 font-bold text-chocolate-cocoa">$38.00</td>
+                <td class="p-3">48 in stock</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">Active</span></td>
+                <td class="p-3 text-right">
+                  <button onclick="editProductDemo('Single-Origin Tasting Flight', 38.00, 'Gift Sets & Flights')" class="text-chocolate-amber font-semibold hover:underline">Edit</button>
+                </td>
+              </tr>
+              <tr class="hover:bg-chocolate-cream/40 transition-colors">
+                <td class="p-3">
+                  <div class="flex items-center gap-3">
+                    <span class="text-2xl">🍪</span>
+                    <div>
+                      <div class="font-bold text-chocolate-cocoa">Tahitian Vanilla Velvet Bar</div>
+                      <div class="text-[10px] text-chocolate-muted">SKU: CHOC-WHT-02</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="p-3 font-medium text-chocolate-cocoa">White Chocolate</td>
+                <td class="p-3 font-bold text-chocolate-cocoa">$12.00</td>
+                <td class="p-3">82 in stock</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">Active</span></td>
+                <td class="p-3 text-right">
+                  <button onclick="editProductDemo('Tahitian Vanilla Velvet Bar', 12.00, 'White Chocolate')" class="text-chocolate-amber font-semibold hover:underline">Edit</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW 3: INQUIRIES INBOX -->
+      <section id="viewInquiries" class="hidden space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-xl font-bold text-chocolate-cocoa">Customer Inquiry Inbox</h1>
+            <p class="text-xs text-chocolate-muted mt-0.5">Leads, wholesale inquiries, and tasting reservations</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="filterInquiries('all')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-chocolate-cream text-chocolate-cocoa">All (3)</button>
+            <button onclick="filterInquiries('wholesale')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-chocolate-muted hover:text-chocolate-cocoa">Wholesale</button>
+            <button onclick="filterInquiries('tasting')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-chocolate-muted hover:text-chocolate-cocoa">Tours</button>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="bg-white rounded-2xl border border-chocolate-border p-4 shadow-xs flex items-start justify-between">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-xs text-chocolate-cocoa">Claire Montgomery</span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">Wholesale Inquiries</span>
+                <span class="text-[10px] text-chocolate-muted">20m ago</span>
+              </div>
+              <p class="text-xs text-chocolate-cocoa mt-2 leading-relaxed">
+                "Hello! We run a specialty boutique hotel in Seattle and would like to order 500 mini tasting flights monthly for guest welcome amenities. What are your wholesale lead times?"
+              </p>
+              <div class="text-[11px] text-chocolate-muted mt-1 font-mono">Email: claire@hotelmontgomery.com</div>
+            </div>
+            <button onclick="alert('Replying to wholesale inquiry...')" class="px-3 py-1.5 rounded-lg bg-chocolate-cocoa text-white text-xs font-semibold hover:bg-chocolate-amber">
+              Reply
+            </button>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-chocolate-border p-4 shadow-xs flex items-start justify-between">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-xs text-chocolate-cocoa">David Lin</span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-semibold">Roastery Tour Booking</span>
+                <span class="text-[10px] text-chocolate-muted">2 hours ago</span>
+              </div>
+              <p class="text-xs text-chocolate-cocoa mt-2 leading-relaxed">
+                "Can we book a private bean-to-bar tasting session for 8 people next Saturday at 3 PM?"
+              </p>
+              <div class="text-[11px] text-chocolate-muted mt-1 font-mono">Email: david.lin@designworks.io</div>
+            </div>
+            <button onclick="alert('Approving reservation slot...')" class="px-3 py-1.5 rounded-lg bg-chocolate-cocoa text-white text-xs font-semibold hover:bg-chocolate-amber">
+              Confirm Tour
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: PROMOTION STUDIO -->
+      <section id="viewPromotions" class="hidden space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-xl font-bold text-chocolate-cocoa">Promotion Studio</h1>
+            <p class="text-xs text-chocolate-muted mt-0.5">Discount coupons, seasonal banners, and loyalty perks</p>
+          </div>
+          <button onclick="alert('Creating new coupon code...')" class="px-4 py-2 rounded-xl bg-chocolate-amber text-white text-xs font-semibold shadow-glass-button">
+            + New Coupon
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-white border border-chocolate-border shadow-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-sm font-bold text-chocolate-cocoa bg-chocolate-cream px-2 py-1 rounded">AUTUMNCOCOA20</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">Active</span>
+            </div>
+            <div class="text-xs font-bold text-chocolate-cocoa mt-3">20% Off All Single-Origin Flights</div>
+            <div class="text-[11px] text-chocolate-muted mt-1">Used 48 times • Expires Nov 30, 2026</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-chocolate-border shadow-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-sm font-bold text-chocolate-cocoa bg-chocolate-cream px-2 py-1 rounded">WELCOMEVIP</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">Active</span>
+            </div>
+            <div class="text-xs font-bold text-chocolate-cocoa mt-3">Free shipping on first order</div>
+            <div class="text-[11px] text-chocolate-muted mt-1">Used 129 times • Permanent welcome perk</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: BUSINESS PROFILE & SETTINGS -->
+      <section id="viewProfile" class="hidden space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-xl font-bold text-chocolate-cocoa">Business Profile</h1>
+            <p class="text-xs text-chocolate-muted mt-0.5">Brand details, address, currency, and business registration</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-chocolate-border p-6 shadow-xs max-w-2xl space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-chocolate-cocoa mb-1">Business Name</label>
+            <input type="text" value="Artisan Cocoa Roastery & Cafe" class="w-full px-3 py-2 rounded-xl border border-chocolate-border bg-chocolate-ground text-xs font-medium text-chocolate-cocoa">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-chocolate-cocoa mb-1">Tagline / Brand Statement</label>
+            <input type="text" value="Crafted bean to bar in Portland, Oregon with pure passion." class="w-full px-3 py-2 rounded-xl border border-chocolate-border bg-chocolate-ground text-xs font-medium text-chocolate-cocoa">
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-chocolate-cocoa mb-1">Store Currency</label>
+              <select class="w-full px-3 py-2 rounded-xl border border-chocolate-border bg-chocolate-ground text-xs font-medium text-chocolate-cocoa">
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="INR">INR (₹)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-chocolate-cocoa mb-1">Support Email</label>
+              <input type="email" value="hello@artisancocoa.com" class="w-full px-3 py-2 rounded-xl border border-chocolate-border bg-chocolate-ground text-xs font-medium text-chocolate-cocoa">
+            </div>
+          </div>
+          <button onclick="alert('Business profile updated!')" class="px-5 py-2.5 rounded-xl bg-chocolate-amber text-white text-xs font-semibold shadow-glass-button">
+            Save Changes
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW 6: SETTINGS -->
+      <section id="viewSettings" class="hidden space-y-6">
+        <div>
+          <h1 class="text-xl font-bold text-chocolate-cocoa">Business Settings & Integrations</h1>
+          <p class="text-xs text-chocolate-muted mt-0.5">Backend integrations, custom domains, and API credentials</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-chocolate-border p-6 shadow-xs max-w-2xl space-y-4">
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800">
+            ℹ️ <strong>Backend Integration Ready:</strong> All UI fields below reflect live frontend configurations and will automatically sync when database endpoints are attached.
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-chocolate-cocoa mb-1">Custom Domain</label>
+            <input type="text" value="artisancocoa.com" class="w-full px-3 py-2 rounded-xl border border-chocolate-border bg-chocolate-ground text-xs font-medium text-chocolate-cocoa">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-chocolate-cocoa mb-1">Stripe Payment Gateway</label>
+            <input type="password" value="sk_test_51MockGatewayKeyLiveDukaan2026" class="w-full px-3 py-2 rounded-xl border border-chocolate-border bg-chocolate-ground text-xs font-medium text-chocolate-cocoa font-mono">
+          </div>
+          <button onclick="alert('Settings saved locally!')" class="px-5 py-2.5 rounded-xl bg-chocolate-cocoa text-white text-xs font-semibold">
+            Save Settings
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL: PRODUCT EDITOR -->
+  <div id="productEditorModal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-chocolate-surface border border-chocolate-border rounded-2xl shadow-liquid-lg w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+      <div class="p-4 border-b border-chocolate-border flex items-center justify-between">
+        <h3 id="productModalTitle" class="font-bold text-sm text-chocolate-cocoa">Add New Product</h3>
+        <button onclick="closeProductEditorModal()" class="text-chocolate-muted text-lg hover:text-chocolate-cocoa">&times;</button>
+      </div>
+      <div class="p-4 space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-chocolate-cocoa mb-1">Product Title</label>
+          <input type="text" id="editProdTitle" placeholder="e.g. Single-Origin Venezuelan 85%" class="w-full px-3 py-2 rounded-xl border border-chocolate-border bg-chocolate-ground text-xs">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-chocolate-cocoa mb-1">Price ($)</label>
+            <input type="number" id="editProdPrice" placeholder="14.00" class="w-full px-3 py-2 rounded-xl border border-chocolate-border bg-chocolate-ground text-xs">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-chocolate-cocoa mb-1">Category</label>
+            <input type="text" id="editProdCat" placeholder="Single Origin Bars" class="w-full px-3 py-2 rounded-xl border border-chocolate-border bg-chocolate-ground text-xs">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-chocolate-cocoa mb-1">Description</label>
+          <textarea rows="3" placeholder="Tasting notes, cocoa percentage, origin farm..." class="w-full px-3 py-2 rounded-xl border border-chocolate-border bg-chocolate-ground text-xs resize-none"></textarea>
+        </div>
+      </div>
+      <div class="p-4 border-t border-chocolate-border bg-chocolate-ground flex justify-end gap-2">
+        <button onclick="closeProductEditorModal()" class="px-4 py-2 rounded-xl border border-chocolate-border bg-white text-xs font-semibold">Cancel</button>
+        <button onclick="saveProductModal()" class="px-4 py-2 rounded-xl bg-chocolate-amber text-white text-xs font-semibold shadow-xs">Save Product</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchSuiteView(view) {
+      const views = ['overview', 'products', 'inquiries', 'promotions', 'profile', 'settings'];
+      views.forEach(v => {
+        const sec = document.getElementById('view' + v.charAt(0).toUpperCase() + v.slice(1));
+        const btn = document.getElementById('navBtn' + v.charAt(0).toUpperCase() + v.slice(1));
+        if (sec) sec.classList.add('hidden');
+        if (btn) {
+          btn.className = "w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-chocolate-muted hover:text-chocolate-cocoa hover:bg-chocolate-cream";
+        }
+      });
+
+      const activeSec = document.getElementById('view' + view.charAt(0).toUpperCase() + view.slice(1));
+      const activeBtn = document.getElementById('navBtn' + view.charAt(0).toUpperCase() + view.slice(1));
+      if (activeSec) activeSec.classList.remove('hidden');
+      if (activeBtn) activeBtn.className = "w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold bg-chocolate-cream text-chocolate-cocoa";
+    }
+
+    function openProductEditorModal() {
+      document.getElementById('productModalTitle').innerText = "Add New Product";
+      document.getElementById('editProdTitle').value = '';
+      document.getElementById('editProdPrice').value = '';
+      document.getElementById('productEditorModal').classList.remove('hidden');
+    }
+    function closeProductEditorModal() {
+      document.getElementById('productEditorModal').classList.add('hidden');
+    }
+    function editProductDemo(title, price, cat) {
+      document.getElementById('productModalTitle').innerText = "Edit Product: " + title;
+      document.getElementById('editProdTitle').value = title;
+      document.getElementById('editProdPrice').value = price;
+      document.getElementById('editProdCat').value = cat;
+      document.getElementById('productEditorModal').classList.remove('hidden');
+    }
+    function saveProductModal() {
+      alert("Product saved in demo store database!");
+      closeProductEditorModal();
+    }
+    function filterInquiries(cat) {
+      alert(`Filtering inquiries for: ${cat}`);
+    }
+  </script>
+</body>
+</html>

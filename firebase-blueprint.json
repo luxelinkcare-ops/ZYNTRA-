@@ -1,0 +1,351 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator membership document",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "role": { "type": "string", "enum": ["super_admin", "admin"], "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account profile with isolated PII",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "bio": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["user", "admin"], "maxLength": 20 },
+        "status": { "type": "string", "enum": ["active", "suspended", "deleted"], "maxLength": 20 },
+        "verified": { "type": "boolean" },
+        "plan": { "type": "string", "enum": ["Free Tier", "Pro Plan", "Enterprise"], "maxLength": 30 },
+        "theme": { "type": "string", "enum": ["light", "dark", "system"], "maxLength": 20 },
+        "notifyInquiries": { "type": "boolean" },
+        "notifyDeployments": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "bio", "role", "status", "verified", "plan", "theme", "notifyInquiries", "notifyDeployments", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "User-created Business Builder or Build Anything project",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "category": { "type": "string", "maxLength": 80 },
+        "track": { "type": "string", "enum": ["business", "anything"], "maxLength": 20 },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"], "maxLength": 20 },
+        "version": { "type": "string", "maxLength": 32 },
+        "htmlContent": { "type": "string", "maxLength": 250000 },
+        "codeFilesJson": { "type": "string", "maxLength": 250000 },
+        "publishedUrl": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "description", "category", "track", "status", "version", "htmlContent", "codeFilesJson", "publishedUrl", "createdAt", "updatedAt"]
+    },
+    "ProjectVersion": {
+      "title": "ProjectVersion",
+      "description": "Version snapshot belonging to a parent Project",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "versionTag": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "releaseNote": { "type": "string", "maxLength": 500 },
+        "htmlSnapshot": { "type": "string", "maxLength": 250000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "projectId", "ownerId", "versionTag", "releaseNote", "htmlSnapshot", "createdAt"]
+    },
+    "StoreProduct": {
+      "title": "StoreProduct",
+      "description": "Product item in the Business Management Suite catalog",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "sku": { "type": "string", "maxLength": 64 },
+        "category": { "type": "string", "maxLength": 80 },
+        "price": { "type": "number" },
+        "stock": { "type": "integer" },
+        "status": { "type": "string", "enum": ["Active", "Draft", "Archived"], "maxLength": 20 },
+        "icon": { "type": "string", "maxLength": 16 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "title", "sku", "category", "price", "stock", "status", "icon", "description", "createdAt", "updatedAt"]
+    },
+    "CustomerInquiry": {
+      "title": "CustomerInquiry",
+      "description": "Customer lead or inquiry in Business Management Suite",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "customerEmail": { "type": "string", "format": "email", "maxLength": 254 },
+        "category": { "type": "string", "maxLength": 60 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["unread", "replied", "resolved"], "maxLength": 20 },
+        "replyText": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "customerName", "customerEmail", "category", "message", "status", "replyText", "createdAt", "updatedAt"]
+    },
+    "PromotionCoupon": {
+      "title": "PromotionCoupon",
+      "description": "Promotional discount code in Business Management Suite",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 240 },
+        "discountPercent": { "type": "number" },
+        "usageCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["Active", "Expired", "Paused"], "maxLength": 20 },
+        "expiresAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "code", "description", "discountPercent", "usageCount", "status", "expiresAt", "createdAt", "updatedAt"]
+    },
+    "FaqEntry": {
+      "title": "FaqEntry",
+      "description": "Public FAQ question and answer managed by administrators",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "question": { "type": "string", "minLength": 3, "maxLength": 300 },
+        "answer": { "type": "string", "minLength": 3, "maxLength": 5000 },
+        "category": { "type": "string", "maxLength": 80 },
+        "orderIndex": { "type": "integer" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorId", "question", "answer", "category", "orderIndex", "published", "createdAt", "updatedAt"]
+    },
+    "LegalDocument": {
+      "title": "LegalDocument",
+      "description": "Terms, Privacy Policy, Cookie Policy, and Help Instructions",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "docType": { "type": "string", "enum": ["terms", "privacy", "cookies", "help"], "maxLength": 24 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "version": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["draft", "published"], "maxLength": 20 },
+        "content": { "type": "string", "minLength": 10, "maxLength": 100000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorId", "docType", "title", "version", "status", "content", "createdAt", "updatedAt"]
+    },
+    "CookieConsent": {
+      "title": "CookieConsent",
+      "description": "User cookie consent preference record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "essential": { "type": "boolean" },
+        "preferences": { "type": "boolean" },
+        "analytics": { "type": "boolean" },
+        "marketing": { "type": "boolean" },
+        "policyVersion": { "type": "string", "maxLength": 32 },
+        "userAgent": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "essential", "preferences", "analytics", "marketing", "policyVersion", "userAgent", "createdAt", "updatedAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "User support request ticket and admin replies",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userEmail": { "type": "string", "format": "email", "maxLength": 254 },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 64 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 5000 },
+        "status": { "type": "string", "enum": ["open", "in_progress", "resolved", "closed"], "maxLength": 24 },
+        "assignedTo": { "type": "string", "maxLength": 128 },
+        "internalNotes": { "type": "string", "maxLength": 3000 },
+        "replyMessage": { "type": "string", "maxLength": 5000 },
+        "attachmentName": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "userEmail", "userName", "category", "subject", "message", "status", "assignedTo", "internalNotes", "replyMessage", "attachmentName", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Platform-wide announcements published by administrators",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "body": { "type": "string", "minLength": 2, "maxLength": 3000 },
+        "priority": { "type": "string", "enum": ["info", "important", "critical"], "maxLength": 20 },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorId", "title", "body", "priority", "published", "createdAt", "updatedAt"]
+    },
+    "SecurityEvent": {
+      "title": "SecurityEvent",
+      "description": "Real security audit and monitoring event record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorEmail": { "type": "string", "maxLength": 254 },
+        "eventType": { "type": "string", "maxLength": 80 },
+        "severity": { "type": "string", "enum": ["low", "medium", "high", "critical"], "maxLength": 20 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorId", "actorEmail", "eventType", "severity", "description", "createdAt"]
+    },
+    "AdminLog": {
+      "title": "AdminLog",
+      "description": "Administrator activity audit log",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adminId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adminEmail": { "type": "string", "maxLength": 254 },
+        "action": { "type": "string", "maxLength": 120 },
+        "targetType": { "type": "string", "maxLength": 64 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "adminId", "adminEmail", "action", "targetType", "targetId", "details", "createdAt"]
+    },
+    "SystemSetting": {
+      "title": "SystemSetting",
+      "description": "Global ZYNTRA platform and Gemini model configuration",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "aiModel": { "type": "string", "maxLength": 64 },
+        "fastModel": { "type": "string", "maxLength": 64 },
+        "thinkingModel": { "type": "string", "maxLength": 64 },
+        "rateLimitPerMinute": { "type": "integer" },
+        "dailyQuotaLimit": { "type": "integer" },
+        "maintenanceMode": { "type": "boolean" },
+        "allowRegistrations": { "type": "boolean" },
+        "backupSchedule": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "updatedBy", "aiModel", "fastModel", "thinkingModel", "rateLimitPerMinute", "dailyQuotaLimit", "maintenanceMode", "allowRegistrations", "backupSchedule", "updatedAt"]
+    },
+    "BackupRecord": {
+      "title": "BackupRecord",
+      "description": "Database backup snapshot metadata",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adminId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "collectionsCount": { "type": "integer" },
+        "recordsCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["completed", "restored", "failed"], "maxLength": 24 },
+        "storageRef": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "adminId", "label", "collectionsCount", "recordsCount", "status", "storageRef", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": "AdminRecord",
+      "description": "Administrator registry for RBAC checks"
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User accounts and preferences with PII isolated to owner or admin"
+    },
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "User-created projects in ZYNTRA"
+    },
+    "/projects/{projectId}/versions/{versionId}": {
+      "schema": "ProjectVersion",
+      "description": "Version snapshots of a project"
+    },
+    "/products/{productId}": {
+      "schema": "StoreProduct",
+      "description": "Store products in Business Management Suite"
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": "CustomerInquiry",
+      "description": "Customer inquiries in Business Management Suite"
+    },
+    "/promotions/{promoId}": {
+      "schema": "PromotionCoupon",
+      "description": "Promotional discount codes in Business Management Suite"
+    },
+    "/faqs/{faqId}": {
+      "schema": "FaqEntry",
+      "description": "Public FAQ items managed by administrators"
+    },
+    "/legal_docs/{docId}": {
+      "schema": "LegalDocument",
+      "description": "Terms, Privacy, Cookie Policy, and Help pages"
+    },
+    "/cookie_consents/{consentId}": {
+      "schema": "CookieConsent",
+      "description": "Recorded cookie consent decisions"
+    },
+    "/support_tickets/{ticketId}": {
+      "schema": "SupportTicket",
+      "description": "User support tickets and administrator responses"
+    },
+    "/announcements/{announcementId}": {
+      "schema": "Announcement",
+      "description": "Platform announcements"
+    },
+    "/security_events/{eventId}": {
+      "schema": "SecurityEvent",
+      "description": "Protection Shield security monitoring events"
+    },
+    "/admin_logs/{logId}": {
+      "schema": "AdminLog",
+      "description": "Administrator activity logs"
+    },
+    "/system_settings/{settingId}": {
+      "schema": "SystemSetting",
+      "description": "Global ZYNTRA platform configuration"
+    },
+    "/backups/{backupId}": {
+      "schema": "BackupRecord",
+      "description": "Database backup records"
+    }
+  }
+}

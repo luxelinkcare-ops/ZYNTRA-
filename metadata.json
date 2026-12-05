@@ -1,0 +1,6 @@
+{
+  "name": "ZYNTRA — AI Business & Application Creation Platform",
+  "description": "Full-stack AI-powered Business Builder and Unbounded Application Creation Platform with real-time workspace preview, code editor, business management suite, protection shield security, and administrator portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
